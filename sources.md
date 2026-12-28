@@ -14,6 +14,16 @@
 | 110（2021） | [110 年會考](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [數學 PDF](https://drive.google.com/file/d/1sKc4iLzr8WlbbxMA83Y0NNryYv9rqHiG/view) | [答案 PDF](https://drive.google.com/file/d/1z7jBxC9t24e2Y3WK71XxWe0JOjJRLcNW/view) |
 | 109（2020） | [109 年會考](https://cap.rcpet.edu.tw/exam/109/109exam.html) | [數學 PDF](https://drive.google.com/file/d/1jZJWQoO6mQZ_vWMmBcpJMC7bHdXIiJf0/view) | [答案 PDF](https://drive.google.com/file/d/1zj_iw_7T3M6BgmGZkFOIIGNghr02dWPk/view) |
 
+## 109–111 年國中教育會考補考
+
+| 場次 | 心測中心題本與參考答案 | 選擇題逐題影片 | 非選擇題影片 |
+| --- | --- | --- | --- |
+| 109 年補考 | [官方 ZIP](https://drive.google.com/file/d/1ckIXKIRBFvhnlCqnWh3vxujnIAVunaI-/view)，內含 `109S_Math150DPI.pdf` 與 `109S_Answer.pdf` | [陳易數學，26 題](https://www.youtube.com/watch?v=Q2vTNmwhpwk) | [陳易數學，兩題分段](https://www.youtube.com/watch?v=BU9Y7zKkh8A) |
+| 110 年補考 | [官方 ZIP](https://drive.google.com/file/d/1TZzVeo3kYQ8Uz7BdH7BXmoytcjcZQim5/view)，內含 `110S_Math.pdf` 與 `110S_Answer.pdf` | [陳易數學，26 題](https://www.youtube.com/watch?v=emakAFNGQlc) | [陳易數學，整份非選擇題](https://www.youtube.com/watch?v=IDwfilrJo9w) |
+| 111 年補考 | [官方 ZIP](https://cap.rcpet.edu.tw/exam/111/111S.zip)，內含 `111S_Math.pdf` 與 `111S_Answer.pdf` | [陳易數學，25 題](https://www.youtube.com/watch?v=2vc8hcBVXGU) | Max老師的數學課 [第 1 題](https://www.youtube.com/watch?v=fmMniwWfoWc) · [第 2 題](https://www.youtube.com/watch?v=6PMN0SvO3Qk) |
+
+選擇題影片使用作者公布的分題時間。110 年非選擇題使用[嘉新國中複習資源](https://www.jsjh.cyc.edu.tw/modules/tadnews/index.php?nsn=14282)列出的整份影片。三份補考的文字詳解依官方題本與答案編寫。
+
 ## 國中基本學力測驗
 
 心測中心按年提供 ZIP，內含各科題本、參考答案、試題疑義資料和無浮水印題本 ZIP。100 年 ZIP 有第一次、第二次國中基測，另含北北基高中職聯合入學測驗。首次基測和北北基聯測各有自己的題本及答案。 [國中基測歷屆試題](https://cap.rcpet.edu.tw/BCTESTexam.html)

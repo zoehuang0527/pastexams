@@ -138,7 +138,8 @@ function setMode(value) {
 
 function explanationPanel(question) {
   const course = explanationVideos[question.paper]
-  const video = course?.videos[question.number - 1]
+  const videoEntry = (question.kind === 'written' ? course?.written : course?.videos)?.[question.number - 1]
+  const video = typeof videoEntry === 'string' ? { id: videoEntry } : videoEntry
   const steps = writtenSolutions[question.id]
   const panel = document.createElement('section')
   panel.className = 'explanation'
@@ -176,7 +177,10 @@ function explanationPanel(question) {
         const videoTitle = document.createElement('h5')
         videoTitle.textContent = '影片詳解'
         const player = document.createElement('iframe')
-        player.src = `https://www.youtube-nocookie.com/embed/${video}`
+        const embed = new URL(`https://www.youtube-nocookie.com/embed/${video.id}`)
+        if (video.start > 0) embed.searchParams.set('start', video.start)
+        if (video.end > video.start) embed.searchParams.set('end', video.end)
+        player.src = embed.href
         player.title = `${papers[question.paper].title} ${questionLabel(question)}影片詳解`
         player.referrerPolicy = 'strict-origin-when-cross-origin'
         player.allowFullscreen = true
@@ -186,10 +190,23 @@ function explanationPanel(question) {
       }
 
       const source = document.createElement('a')
-      source.href = video
-        ? `https://www.junyiacademy.org/video/${video}?parent-topic-id=${course.course}`
-        : papers[question.paper].solutions
-      source.textContent = video ? '在均一教育平台開啟本題詳解 ↗' : '查看官方參考答案 ↗'
+      if (video && course.course) {
+        source.href = `https://www.junyiacademy.org/video/${video.id}?parent-topic-id=${course.course}`
+        source.textContent = '在均一教育平台開啟本題詳解 ↗'
+      } else if (video) {
+        const watch = new URL('https://www.youtube.com/watch')
+        watch.searchParams.set('v', video.id)
+        if (video.start > 0) watch.searchParams.set('t', video.start)
+        source.href = watch.href
+        source.textContent = video.wholeSection
+          ? '在 YouTube 開啟整份非選擇題詳解 ↗'
+          : `在 YouTube 開啟${video.credit ? `（${video.credit}）` : ''} ↗`
+      } else {
+        source.href = papers[question.paper].solutions
+        source.textContent = papers[question.paper].sourceFormat === 'zip'
+          ? '下載官方題本與答案（ZIP） ↗'
+          : '查看官方參考答案 ↗'
+      }
       source.target = '_blank'
       source.rel = 'noopener'
       panel.append(source)
@@ -210,6 +227,26 @@ function answerArea(question, target) {
     work.id = 'work'
     work.value = attempt.work ?? ''
     work.addEventListener('input', () => { attempt.work = work.value })
+    if (writtenSolutions[question.id]) {
+      const explanation = explanationPanel(question)
+      const reveal = document.createElement('button')
+      reveal.type = 'button'
+      reveal.className = 'answer-action written-review'
+      reveal.setAttribute('aria-controls', explanation.panel.id)
+      const showExplanation = () => {
+        const expanded = Boolean(attempt.showExplanation)
+        explanation.show(expanded)
+        reveal.setAttribute('aria-expanded', String(expanded))
+        reveal.textContent = expanded ? '收起詳解' : '查看本題詳解'
+      }
+      reveal.addEventListener('click', () => {
+        attempt.showExplanation = !attempt.showExplanation
+        showExplanation()
+      })
+      target.append(label, work, reveal, explanation.panel)
+      showExplanation()
+      return
+    }
     const guide = document.createElement('p')
     guide.append('完成後可核對')
     const link = document.createElement('a')
@@ -370,7 +407,7 @@ function render() {
   fragment.querySelector('h3').textContent = questionLabel(question)
   const sourceLink = fragment.querySelector('.source-link')
   sourceLink.href = paper.source
-  if (paper.exam === 'bct') sourceLink.textContent = '官方題本 ZIP ↗'
+  if (paper.exam === 'bct' || paper.sourceFormat === 'zip') sourceLink.textContent = '官方題本 ZIP ↗'
   const content = fragment.querySelector('.question-content')
   const zoom = fragment.querySelector('.zoom')
   zoom.addEventListener('click', () => {

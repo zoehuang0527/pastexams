@@ -84,6 +84,7 @@ a { color: var(--green); }
 .option input:focus-visible + span { outline: 3px solid #728a3c; outline-offset: 2px; }
 .option input:checked + span, .option span:hover, .question-nav button:hover:not(:disabled) { background: var(--light-green); border-color: var(--green); }
 .answer-action { margin-top: 13px; border: 0; border-radius: 8px; color: #fff; background: var(--green); padding: 9px 18px; }
+.written-review + .explanation { margin-top: 12px; }
 .feedback:not(:empty) { background: var(--light-green); color: var(--ink); border-radius: 8px; padding: 10px 12px; }
 .feedback.incorrect { background: #f7e9de; color: #703d24; }
 .explanation {
