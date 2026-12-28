@@ -6,9 +6,95 @@ const writtenSolutions = window.writtenSolutions ?? {}
 const get = id => document.getElementById(id)
 const controls = Object.fromEntries(['exam', 'paper', 'number', 'topic'].map(id => [id, get(id)]))
 const attempts = new Map()
+const reviewAttempts = new Map()
+const reviewRecords = new Map()
+const unsavedReviewIds = new Set()
+const choiceQuestions = questions.filter(question => question.kind === 'choice')
+const questionsById = new Map(questions.map(question => [question.id, question]))
+const reviewKeyPrefix = 'pastexams:wrong-answer:v1:'
 let mode = 'year'
 let selectedId = ''
 let matches = []
+let reviewOpen = false
+let showCorrected = false
+let practiceSelection = ''
+let storageUnavailable = false
+
+function readReviewRecord(id) {
+  if (unsavedReviewIds.has(id)) return reviewRecords.get(id)
+
+  let raw
+  try {
+    raw = localStorage.getItem(reviewKeyPrefix + id)
+  } catch {
+    storageUnavailable = true
+    return reviewRecords.get(id)
+  }
+
+  try {
+    const record = JSON.parse(raw)
+    if (Number.isSafeInteger(record?.wrongCount) && record.wrongCount > 0 && typeof record.corrected === 'boolean') {
+      return record
+    }
+  } catch {
+    // A malformed record can be replaced by the next wrong answer.
+  }
+}
+
+function syncReviewRecord(id) {
+  const record = readReviewRecord(id)
+  if (record) reviewRecords.set(id, record)
+  else reviewRecords.delete(id)
+}
+
+async function recordReviewAnswer(id, correct) {
+  const key = reviewKeyPrefix + id
+  function update() {
+    const previous = readReviewRecord(id) ?? (storageUnavailable ? reviewRecords.get(id) : undefined)
+    if (correct && (!previous || previous.corrected)) return false
+
+    const record = correct
+      ? { ...previous, corrected: true }
+      : { wrongCount: Math.min((previous?.wrongCount ?? 0) + 1, Number.MAX_SAFE_INTEGER), corrected: false }
+    reviewRecords.set(id, record)
+    try {
+      localStorage.setItem(key, JSON.stringify(record))
+      unsavedReviewIds.delete(id)
+    } catch {
+      unsavedReviewIds.add(id)
+      storageUnavailable = true
+    }
+    return correct
+  }
+
+  // Serialize updates to the same question when two tabs check it at once.
+  try {
+    if (navigator.locks) return await navigator.locks.request(key, update)
+  } catch {
+    // The browser may block locks while still allowing storage.
+  }
+  return update()
+}
+
+function refreshReviewList() {
+  matches = choiceQuestions.filter(question => reviewRecords.get(question.id)?.corrected === showCorrected)
+  const correctedCount = [...reviewRecords.values()].filter(record => record.corrected).length
+  get('review-pending').textContent = `待重練（${reviewRecords.size - correctedCount}）`
+  get('review-corrected').textContent = `已訂正（${correctedCount}）`
+  get('review-storage').textContent = storageUnavailable
+    ? '瀏覽器目前無法儲存錯題，新紀錄只能暫存在此分頁。'
+    : '錯題紀錄保存在此瀏覽器。'
+}
+
+function selectReviewList(corrected) {
+  showCorrected = corrected
+  get('review-pending').setAttribute('aria-pressed', String(!corrected))
+  get('review-corrected').setAttribute('aria-pressed', String(corrected))
+  reviewAttempts.clear()
+  refreshReviewList()
+  selectedId = matches[0]?.id ?? ''
+  render()
+}
 
 function questionLabel(question) {
   return question.kind === 'written' ? `非選第 ${question.number} 題` : `第 ${question.number} 題`
@@ -112,8 +198,9 @@ function explanationPanel(question) {
 }
 
 function answerArea(question, target) {
-  const attempt = attempts.get(question.id) ?? {}
-  attempts.set(question.id, attempt)
+  const activeAttempts = reviewOpen ? reviewAttempts : attempts
+  const attempt = activeAttempts.get(question.id) ?? {}
+  activeAttempts.set(question.id, attempt)
 
   if (question.kind === 'written') {
     const label = document.createElement('label')
@@ -144,7 +231,7 @@ function answerArea(question, target) {
   check.type = 'button'
   check.className = 'answer-action'
   check.textContent = '核對答案'
-  check.disabled = !attempt.choice
+  check.disabled = !attempt.choice || Boolean(attempt.checked)
   const feedback = document.createElement('p')
   feedback.className = 'feedback'
   feedback.setAttribute('role', 'status')
@@ -153,7 +240,9 @@ function answerArea(question, target) {
   function showFeedback() {
     const correct = attempt.choice === question.answer
     const incorrect = Boolean(attempt.checked && !correct)
-    feedback.textContent = attempt.checked ? (correct ? '答對了！' : `正確答案是 ${question.answer}，下方有本題的解題資源。`) : ''
+    if (!attempt.checked) feedback.textContent = ''
+    else if (incorrect) feedback.textContent = `正確答案是 ${question.answer}，下方有本題的解題資源。`
+    else feedback.textContent = attempt.corrected ? '答對了！這一題已標記為已訂正。' : '答對了！'
     feedback.classList.toggle('incorrect', incorrect)
     explanation.show(incorrect)
   }
@@ -171,6 +260,7 @@ function answerArea(question, target) {
     radio.addEventListener('change', () => {
       attempt.choice = letter
       attempt.checked = false
+      attempt.corrected = false
       check.disabled = false
       showFeedback()
     })
@@ -178,9 +268,19 @@ function answerArea(question, target) {
     options.append(label)
   }
 
-  check.addEventListener('click', () => {
+  check.addEventListener('click', async () => {
+    const choice = attempt.choice
+    check.disabled = true
     attempt.checked = true
-    showFeedback()
+    const corrected = await recordReviewAnswer(question.id, choice === question.answer)
+    if (attempt.checked && attempt.choice === choice) {
+      attempt.corrected = corrected
+      showFeedback()
+    }
+    if (reviewOpen) {
+      refreshReviewList()
+      renderProgress(getSelectedQuestion())
+    }
   })
 
   fieldset.append(legend, options)
@@ -189,6 +289,7 @@ function answerArea(question, target) {
 }
 
 function openQuestion(id, focusTitle = false) {
+  if (reviewOpen) reviewAttempts.delete(id)
   selectedId = id
   render()
   if (focusTitle) {
@@ -203,7 +304,7 @@ function renderIndex() {
   const list = get('question-list')
   list.replaceChildren()
   if (!matches.length) {
-    list.textContent = '沒有符合條件的題目。'
+    list.textContent = reviewOpen ? '這個清單目前沒有題目。' : '沒有符合條件的題目。'
     return
   }
   for (const [paperId, group] of Map.groupBy(matches, question => question.paper)) {
@@ -213,12 +314,22 @@ function renderIndex() {
     title.textContent = papers[paperId].title
     const grid = document.createElement('div')
     grid.className = 'index-grid'
+    grid.classList.toggle('review-index', reviewOpen)
     for (const question of group) {
       const button = document.createElement('button')
       button.type = 'button'
-      button.textContent = question.kind === 'written' ? `非選 ${question.number}` : question.number
+      button.textContent = reviewOpen
+        ? questionLabel(question)
+        : (question.kind === 'written' ? `非選 ${question.number}` : question.number)
       button.classList.toggle('written', question.kind === 'written')
-      button.setAttribute('aria-label', `${title.textContent} ${questionLabel(question)}`)
+      let label = `${title.textContent} ${questionLabel(question)}`
+      if (reviewOpen) {
+        const count = document.createElement('span')
+        count.textContent = `答錯 ${reviewRecords.get(question.id).wrongCount} 次`
+        button.append(count)
+        label += `，${count.textContent}`
+      }
+      button.setAttribute('aria-label', label)
       if (question.id === selectedId) button.setAttribute('aria-current', 'true')
       button.addEventListener('click', () => openQuestion(question.id, true))
       grid.append(button)
@@ -228,17 +339,28 @@ function renderIndex() {
   }
 }
 
-function render() {
+function getSelectedQuestion() {
+  return questionsById.get(selectedId)
+}
+
+function renderProgress(question) {
   const index = matches.findIndex(question => question.id === selectedId)
-  const question = matches[index]
   get('summary').textContent = `共 ${matches.length} 題`
-  get('position').textContent = question ? `${index + 1} / ${matches.length}` : ''
+  get('position').textContent = index >= 0 ? `${index + 1} / ${matches.length}` : ''
   get('previous').disabled = index <= 0
-  get('next').disabled = index < 0 || index >= matches.length - 1
-  const target = get('question')
+  get('next').disabled = !question || index >= matches.length - 1
+  get('next').textContent = reviewOpen && question && index < 0 ? '重練下一題 →' : '下一題 →'
   renderIndex()
+}
+
+function render() {
+  const question = getSelectedQuestion()
+  const target = get('question')
+  renderProgress(question)
   if (!question) {
-    target.textContent = '沒有符合條件的試題，請試著調整篩選。'
+    target.textContent = reviewOpen
+      ? (showCorrected ? '還沒有已訂正的題目。' : '目前沒有待重練的題目。答錯的題目會自動出現在這裡。')
+      : '沒有符合條件的試題，請試著調整篩選。'
     return
   }
 
@@ -281,6 +403,8 @@ function render() {
     chip.type = 'button'
     chip.textContent = topics[key]
     chip.addEventListener('click', () => {
+      if (reviewOpen) toggleReview()
+      selectedId = question.id
       setMode('topic')
       controls.topic.value = key
       filterQuestions({ keepQuestion: true })
@@ -290,6 +414,46 @@ function render() {
   }
   target.replaceChildren(fragment)
 }
+
+function toggleReview() {
+  reviewOpen = !reviewOpen
+  get('review-toggle').setAttribute('aria-pressed', String(reviewOpen))
+  get('practice-filters').hidden = reviewOpen
+  get('review-filters').hidden = !reviewOpen
+  get('workspace-title').textContent = reviewOpen ? '錯題本' : '歷屆試題練習'
+  if (reviewOpen) {
+    practiceSelection = selectedId
+    selectReviewList(false)
+  } else {
+    selectedId = practiceSelection
+    filterQuestions({ keepQuestion: true })
+  }
+}
+
+get('review-toggle').addEventListener('click', toggleReview)
+get('review-pending').addEventListener('click', () => selectReviewList(false))
+get('review-corrected').addEventListener('click', () => selectReviewList(true))
+
+window.addEventListener('storage', event => {
+  if (event.storageArea !== localStorage) return
+  if (event.key === null) {
+    for (const question of choiceQuestions) syncReviewRecord(question.id)
+  } else if (event.key.startsWith(reviewKeyPrefix)) {
+    const id = event.key.slice(reviewKeyPrefix.length)
+    if (questionsById.get(id)?.kind !== 'choice') return
+    syncReviewRecord(id)
+  } else {
+    return
+  }
+  if (reviewOpen) {
+    if (selectedId) {
+      refreshReviewList()
+      renderProgress(getSelectedQuestion())
+    } else {
+      selectReviewList(showCorrected)
+    }
+  }
+})
 
 get('by-year').addEventListener('click', () => { setMode('year'); filterQuestions() })
 get('by-topic').addEventListener('click', () => { setMode('topic'); filterQuestions() })
@@ -310,4 +474,5 @@ get('next').addEventListener('click', () => {
   if (next) openQuestion(next.id)
 })
 
+for (const question of choiceQuestions) syncReviewRecord(question.id)
 filterQuestions()

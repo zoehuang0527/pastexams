@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f6f0">
   <title>解題簿｜國中數學歷屆試題</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="questions.js" defer></script>
   <script src="solutions.js" defer></script>
   <script src="written-solutions.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,11 +18,12 @@
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∑</span>解題簿</a>
       <span class="header-divider" aria-hidden="true"></span>
       <span class="header-subtitle">國中數學歷屆試題</span>
+      <button type="button" class="review-toggle" id="review-toggle" aria-pressed="false">錯題本</button>
       <a class="header-source" href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
     </div>
   </header>
   <main class="layout">
-    <aside class="panel filters" aria-label="試題篩選">
+    <aside class="panel filters" id="practice-filters" aria-label="試題篩選">
       <h1>找題目</h1>
       <div class="mode" role="group" aria-label="篩選模式">
         <button type="button" id="by-year" aria-pressed="true">年份與題號</button>
@@ -45,6 +46,14 @@
         <select id="topic"></select>
       </div>
       <button type="button" class="text-button reset" id="reset">重設篩選</button>
+    </aside>
+    <aside class="panel filters" id="review-filters" aria-label="錯題本篩選" hidden>
+      <h2>訂正進度</h2>
+      <div class="mode" role="group" aria-label="訂正狀態">
+        <button type="button" id="review-pending" aria-pressed="true">待重練</button>
+        <button type="button" id="review-corrected" aria-pressed="false">已訂正</button>
+      </div>
+      <p class="review-note" id="review-storage" role="status">錯題紀錄保存在此瀏覽器。</p>
     </aside>
     <section class="workspace" aria-labelledby="workspace-title">
       <div class="workspace-header">
