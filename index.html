@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f0">
+  <title>解題簿｜國中數學歷屆試題</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="questions.js" defer></script>
+  <script src="solutions.js" defer></script>
+  <script src="written-solutions.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="classroom-back" href="https://ssuchiehhuang.tw/math-classroom"><span aria-hidden="true">←</span> 返回數學教室</a>
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∑</span>解題簿</a>
+      <span class="header-divider" aria-hidden="true"></span>
+      <span class="header-subtitle">國中數學歷屆試題</span>
+      <a class="header-source" href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="panel filters" aria-label="試題篩選">
+      <h1>找題目</h1>
+      <div class="mode" role="group" aria-label="篩選模式">
+        <button type="button" id="by-year" aria-pressed="true">年份與題號</button>
+        <button type="button" id="by-topic" aria-pressed="false">知識點</button>
+      </div>
+      <label for="exam">考試類型</label>
+      <select id="exam">
+        <option value="">會考與基測</option>
+        <option value="cap">國中教育會考</option>
+        <option value="bct">國中基本學力測驗</option>
+      </select>
+      <div id="year-fields">
+        <label for="paper">年份與場次</label>
+        <select id="paper"></select>
+        <label for="number">題號</label>
+        <select id="number"></select>
+      </div>
+      <div id="topic-fields" hidden>
+        <label for="topic">知識點</label>
+        <select id="topic"></select>
+      </div>
+      <button type="button" class="text-button reset" id="reset">重設篩選</button>
+    </aside>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-header">
+        <h2 id="workspace-title">歷屆試題練習</h2>
+        <p id="summary" role="status"></p>
+      </div>
+      <article class="panel question" id="question"></article>
+      <nav class="question-nav" aria-label="切換題目">
+        <button type="button" id="previous">← 上一題</button>
+        <span id="position"></span>
+        <button type="button" id="next">下一題 →</button>
+      </nav>
+    </section>
+    <aside class="panel question-index" aria-labelledby="index-title">
+      <h2 id="index-title">題目索引</h2>
+      <div id="question-list"></div>
+    </aside>
+  </main>
+  <template id="question-template">
+    <header class="question-header">
+      <div><p class="paper-title"></p><h3 id="active-question-title"></h3></div>
+      <div class="question-tools">
+        <a class="source-link" target="_blank" rel="noopener">原始題本 ↗</a>
+        <button class="text-button zoom" type="button" aria-pressed="false">放大題面</button>
+      </div>
+    </header>
+    <div class="question-content"></div>
+    <div class="answer"></div>
+    <div class="topic-links" aria-label="本題知識點"></div>
+  </template>
+</body>
+</html>

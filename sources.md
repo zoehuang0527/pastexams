@@ -1,0 +1,53 @@
+# 國中數學歷屆試題來源
+
+## 國中教育會考
+
+臺師大心理與教育測驗研究發展中心的歷屆試題按民國年分列。下表是 109–115 年正式會考。各份答案 PDF 合列各科選擇題答案，數學使用「數學科」欄。補考、試辦及參考題本在官方索引各有自己的項目。官方問答說明，自 107 年起公布的題本無浮水印。 [歷屆試題](https://cap.rcpet.edu.tw/examination.html) · [116 年官方問答，第 53 頁](https://cap.rcpet.edu.tw/release_item/116%E5%B9%B4%E5%9C%8B%E4%B8%AD%E6%95%99%E8%82%B2%E6%9C%83%E8%80%83%E5%95%8F%E8%88%87%E7%AD%94.pdf#page=54)
+
+| 民國年（西元） | 官方年度索引 | 數學試題本 | 參考答案 |
+| --- | --- | --- | --- |
+| 115（2026） | [115 年會考](https://cap.rcpet.edu.tw/exam/115/115exam.html) | [數學 PDF](https://drive.google.com/file/d/1G-grfVw1NldMD3TRG-7Lco-yOuaoTKoK/view) | [答案 PDF](https://drive.google.com/file/d/1fxfOLQPMdCEMSuziD1qsQZg3vVOGt8df/view) |
+| 114（2025） | [114 年會考](https://cap.rcpet.edu.tw/exam/114/114exam.html) | [數學 PDF](https://drive.google.com/file/d/1c2AGC67Bq344EdGSZkO9SZhrY50hHTJx/view) | [答案 PDF](https://drive.google.com/file/d/175hz0lHG4GTDNxYet9lrRDu0lmC_G08o/view) |
+| 113（2024） | [113 年會考](https://cap.rcpet.edu.tw/exam/113/113exam.html) | [數學 PDF](https://drive.google.com/file/d/1MXfrOI_4KyxF6A-2NNd_J_eIuo3Epa46/view) | [答案 PDF](https://drive.google.com/file/d/1cWlogP9FBRX1eD5kjgVDP2_6f8VCLSB4/view) |
+| 112（2023） | [112 年會考](https://cap.rcpet.edu.tw/exam/112/112exam.html) | [數學 PDF](https://drive.google.com/file/d/1im3JF0E8d8RC__Z8MW9MQXCuonjPN3f_/view) | [答案 PDF](https://drive.google.com/file/d/1OT5r0que_0bXSy0kwLEOEJMssce2OnL0/view) |
+| 111（2022） | [111 年會考](https://cap.rcpet.edu.tw/exam/111/111exam.html) | [數學 PDF](https://drive.google.com/file/d/15GDoX37pXdUsluIw79o2bkhgfiL1HxCG/view) | [答案 PDF](https://drive.google.com/file/d/1IeMHI4BmTpC_2Oc1lQ1Qj6XWHDf9qwGd/view) |
+| 110（2021） | [110 年會考](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [數學 PDF](https://drive.google.com/file/d/1sKc4iLzr8WlbbxMA83Y0NNryYv9rqHiG/view) | [答案 PDF](https://drive.google.com/file/d/1z7jBxC9t24e2Y3WK71XxWe0JOjJRLcNW/view) |
+| 109（2020） | [109 年會考](https://cap.rcpet.edu.tw/exam/109/109exam.html) | [數學 PDF](https://drive.google.com/file/d/1jZJWQoO6mQZ_vWMmBcpJMC7bHdXIiJf0/view) | [答案 PDF](https://drive.google.com/file/d/1zj_iw_7T3M6BgmGZkFOIIGNghr02dWPk/view) |
+
+## 國中基本學力測驗
+
+心測中心按年提供 ZIP，內含各科題本、參考答案、試題疑義資料和無浮水印題本 ZIP。100 年 ZIP 有第一次、第二次國中基測，另含北北基高中職聯合入學測驗。首次基測和北北基聯測各有自己的題本及答案。 [國中基測歷屆試題](https://cap.rcpet.edu.tw/BCTESTexam.html)
+
+| 年次 | 官方 ZIP 與上層目錄 | 無浮水印數學題本 | 答案檔名 |
+| --- | --- | --- | --- |
+| 102（2013） | [102 年 ZIP](https://drive.google.com/file/d/1T8185WdbymBg_Jw1FvuWtL1DnTlHQ34_/view) | `試題無浮水印版.zip` → `102數學科.pdf` | `參考答案.pdf` |
+| 101（2012） | [101 年 ZIP](https://drive.google.com/file/d/1f7Nk6WwXHeyLIk3X40EwrqKgLtNYmob-/view) | `試題本無浮水印版.zip` → `101國中基測數學科.pdf` | `參考題本.pdf` |
+| 100（2011）第二次 | [100 年 ZIP](https://drive.google.com/file/d/1MWPhAkCDxmeTEJpRitSAAw1zUm_fSANo/view) → `100年第二次國中基測試題本及相關檔案/` | `試題本無浮水印版.zip` → `100_2數學科.pdf` | `參考答案.pdf` |
+| 100（2011）第一次 | [100 年 ZIP](https://drive.google.com/file/d/1MWPhAkCDxmeTEJpRitSAAw1zUm_fSANo/view) → `100年第一次國中基測試題本及相關檔案/` | `試題本無浮水印版.zip` → `100_1數學科.pdf` | `參考題本.pdf` |
+
+部分 ZIP 檔名使用 CP950。100 年第一次與 101 年存為 `參考題本.pdf` 的檔案，PDF 內標題均為參考答案一覽表。這四份基測數學題本的作答說明均列有 34 題選擇題，各場次附的疑義審查新聞稿均確認維持原公布答案。 [基測官方 ZIP 索引](https://cap.rcpet.edu.tw/BCTESTexam.html)
+
+## 數學試題解析與評分資料
+
+會考年度索引提供試題疑義釋復及兩道數學非選擇題的各級分樣卷。109、110 年另附官方數學試題解析影片。111–115 年的數學科試題分析報告提供逐題評量目標、通過率、鑑別度、選項分析與非選擇題評分規準。心測中心也向學校提供考後試題分析，含通過率、鑑別度和選項作答比例。 [會考歷屆試題](https://cap.rcpet.edu.tw/examination.html) · [心測中心在政府資料開放平臺的說明](https://data.gov.tw/dataset/15391?page=2)
+
+| 年次 | 官方試題解析或分析 | 數學非選擇題各級分樣卷 |
+| --- | --- | --- |
+| 115 | [數學科試題分析 PDF](https://drive.google.com/file/d/1sJMueN7RzAKRqzN0JOUPRBcIEzzpBomk/view) | [第 1 題](https://drive.google.com/file/d/1_Zwk8LMTF5_KLubGcUm5YkK_5NJFSETk/view) · [第 2 題](https://drive.google.com/file/d/1pYr0Q3k9ESvqoQCiy0sHjHL4u_508eQO/view) |
+| 114 | [數學科試題分析 PDF](https://drive.google.com/file/d/1jYML-nB38FWRhbDelYTv543i_OG1yEmH/view) | [第 1 題](https://drive.google.com/file/d/1WyzgANurK2S0mkY5aPMgrkLu4jOl6AxK/view) · [第 2 題](https://drive.google.com/file/d/18F_IwDZs0-oGyhWWcDh__LxW8DnU27Vb/view) |
+| 113 | [數學科試題分析 PDF](https://drive.google.com/file/d/1dLIt-3b00YBl5aFubPQJA5zcEwq7HWjF/view) | [第 1 題](https://drive.google.com/file/d/1DzrWnAQ298WQ8BZ7VpUdUJ8ryiSq7b7R/view) · [第 2 題](https://drive.google.com/file/d/1xIIaItVCwd85cyq6dGimAvsW05q0smpI/view) |
+| 112 | [數學科試題分析 PDF](https://drive.google.com/file/d/1D2mwr3OO0BWLrdwW8krGnaU11cOjjZnd/view) | [第 1 題](https://drive.google.com/file/d/1p3a5kUg5Sj9m1--_6ph-Fj1NAwlRRGmz/view) · [第 2 題](https://drive.google.com/file/d/1n2sF-cSe0O0d5p5pjCfEL573iT953rMA/view) |
+| 111 | [數學科試題分析 PDF](https://drive.google.com/file/d/1F112x6dWPNVTSWvCN1YSgqJhbeTR3gif/view) | [第 1 題](https://drive.google.com/file/d/1XHsiUwLebCLxUfW4tG1Uh_IwjQQEVnwo/view) · [第 2 題](https://drive.google.com/file/d/1lhGDbkjuwyvOaaGvBudugcr7pwFERWGU/view) |
+| 110 | [數學科試題解析影片](https://www.youtube.com/watch?v=vf74zey9T54) | [第 1 題](https://drive.google.com/file/d/1GrhNiGMlRefG7CNG0TBmqj_Qsb8YOcbs/view) · [第 2 題](https://drive.google.com/file/d/1TtGVd9y0ORTPIjB35eWaimGoVSqiLB1a/view) |
+| 109 | [數學科試題解析影片](https://www.youtube.com/watch?v=-PlSkOkeJJQ) | [第 1 題](https://drive.google.com/file/d/1VuLT-jjgyip51C9YMsPA7DKuHSlyygca/view) · [第 2 題](https://drive.google.com/file/d/15c6kWYlU98oimDy6Autf5yX1tSi4YFka/view) |
+
+100–102 年的四場國中基測各附試題說明與試題疑義審查新聞稿。100 年第一次、101 年及 102 年的試題說明內有數學科試題示例，ZIP 也各附 `數學科試題疑義.pdf`。四場的官方 ZIP 均未收錄整份數學逐題詳解。 [100 年 ZIP](https://drive.google.com/file/d/1MWPhAkCDxmeTEJpRitSAAw1zUm_fSANo/view) · [101 年 ZIP](https://drive.google.com/file/d/1f7Nk6WwXHeyLIk3X40EwrqKgLtNYmob-/view) · [102 年 ZIP](https://drive.google.com/file/d/1T8185WdbymBg_Jw1FvuWtL1DnTlHQ34_/view)
+
+會考官方索引及 111–115 年數學科試題分析 PDF 未標示這些解析資料的重製或改作授權。政府資料開放平臺對「各科試題通過率」資料集標示適用政府資料開放授權條款第 1 版。均一教育平台則對其課程及影片採用 CC BY-NC-SA 3.0 TW，個別另有標示者依該標示。 [會考官方索引](https://cap.rcpet.edu.tw/examination.html) · [各科試題通過率資料集](https://data.gov.tw/dataset/15391) · [均一教育平台授權](https://www.junyiacademy.org/about/licence)
+
+## 試題與答案的再利用
+
+- 《著作權法》第 9 條第 1 項第 5 款將依臺灣法令舉行的考試試題及備用試題排除於著作權標的之外。第 3 款排除通用符號。 [全國法規資料庫](https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=9&pcode=J0070017)
+- 國教署指出，國中教育會考自 103 年起實施，現行法源為《國民小學及國民中學學生學習評量辦法》第 15 條。113 年修正前也有明文規定辦理會考。 [國教署會考說明](https://www.k12ea.gov.tw/Station/AffairDetail?filter=63F293A9-0155-41A3-97B7-46E43E4685FE&id=793977bb-64ee-4211-9e8b-90bd52cc45db) · [現行評量辦法](https://edu.law.moe.gov.tw/LawContent.aspx?id=FL008949) · [歷史評量準則](https://www.k12ea.gov.tw/Tw/common/Downloader?id=A0E41743-031D-4554-A516-5C05AF7D9D2D#page=4)
+- 100–102 年國中基測所適用的《高級中等學校多元入學招生辦法》第 12 條規定各招生區應設基測試務委員會，聯合成立全國試務委員會，並訂定年度辦理時間的原則。第 5 條規範各入學方式採計基測成績。該辦法於民國 103 年 6 月 4 日廢止。 [100 年適用版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0060019&lnndate=20100903&lser=001) · [101 年適用版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0060019&lnndate=20120106&lser=001) · [102 年適用版本](https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=H0060019&lnndate=20121005&lser=001) · [廢止日期](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0060019)
+- 智慧財產局說明，完整呈現依法令舉行的試題原貌時，可以一併呈現題內引用的文章或圖表。獨立抽出這些素材另做利用時，仍須依授權或合理使用規定處理。選擇題答案字母屬通用符號。非選擇題的參考解法或評分原則若具有原創性與創作性，可能受保護。 [智慧財產局電子郵件 1151123](https://www.tipo.gov.tw/tw/copyright/692-105092.html)
