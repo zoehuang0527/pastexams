@@ -72,6 +72,9 @@ a { color: var(--green); }
 .question-content { padding: 20px 0; }
 .question-content img { display: block; width: 100%; height: auto; max-width: 740px; margin: 0 auto; }
 .question-content img + img { margin-top: 12px; }
+.question-content details { margin-bottom: 16px; }
+.question-content summary { cursor: pointer; font-weight: 700; color: var(--green); }
+.question-content summary + img { margin-top: 12px; }
 .question-content.zoomed { overflow-x: auto; }
 .question-content.zoomed img { width: max(100%, 900px); max-width: none; }
 .answer fieldset { padding: 0; margin: 0; border: 0; }

@@ -11,7 +11,7 @@ const reviewRecords = new Map()
 const unsavedReviewIds = new Set()
 const choiceQuestions = questions.filter(question => question.kind === 'choice')
 const questionsById = new Map(questions.map(question => [question.id, question]))
-const reviewKeyPrefix = 'pastexams:wrong-answer:v1:'
+const reviewKeyPrefix = document.documentElement.dataset.reviewKeyPrefix ?? 'pastexams:wrong-answer:v1:'
 let mode = 'year'
 let selectedId = ''
 let matches = []
@@ -273,15 +273,16 @@ function answerArea(question, target) {
   feedback.className = 'feedback'
   feedback.setAttribute('role', 'status')
   const explanation = explanationPanel(question)
+  const isCorrect = choice => question.allCredit || choice === question.answer
 
   function showFeedback() {
-    const correct = attempt.choice === question.answer
-    const incorrect = Boolean(attempt.checked && !correct)
+    const incorrect = Boolean(attempt.checked && !isCorrect(attempt.choice))
     if (!attempt.checked) feedback.textContent = ''
+    else if (question.allCredit) feedback.textContent = `本題官方一律給分。參考答案為 ${question.answer}。`
     else if (incorrect) feedback.textContent = `正確答案是 ${question.answer}，下方有本題的解題資源。`
     else feedback.textContent = attempt.corrected ? '答對了！這一題已標記為已訂正。' : '答對了！'
     feedback.classList.toggle('incorrect', incorrect)
-    explanation.show(incorrect)
+    explanation.show(incorrect || Boolean(attempt.checked && question.allCredit))
   }
 
   for (const letter of 'ABCD') {
@@ -309,7 +310,7 @@ function answerArea(question, target) {
     const choice = attempt.choice
     check.disabled = true
     attempt.checked = true
-    const corrected = await recordReviewAnswer(question.id, choice === question.answer)
+    const corrected = await recordReviewAnswer(question.id, isCorrect(choice))
     if (attempt.checked && attempt.choice === choice) {
       attempt.corrected = corrected
       showFeedback()
@@ -409,6 +410,20 @@ function render() {
   sourceLink.href = paper.source
   if (paper.exam === 'bct' || paper.sourceFormat === 'zip') sourceLink.textContent = '官方題本 ZIP ↗'
   const content = fragment.querySelector('.question-content')
+  if (question.passage?.length) {
+    const passage = document.createElement('details')
+    passage.open = true
+    const summary = document.createElement('summary')
+    summary.textContent = '題組閱讀材料'
+    passage.append(summary)
+    question.passage.forEach((path, index) => {
+      const image = document.createElement('img')
+      image.src = path
+      image.alt = `題組閱讀材料（${index + 1}/${question.passage.length}）`
+      passage.append(image)
+    })
+    content.append(passage)
+  }
   const zoom = fragment.querySelector('.zoom')
   zoom.addEventListener('click', () => {
     const expanded = content.classList.toggle('zoomed')
