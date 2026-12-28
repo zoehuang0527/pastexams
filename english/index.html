@@ -5,14 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8d86a">
   <title>國中會考英語閱讀歷屆試題</title>
-  <link rel="stylesheet" href="../styles.css?v=7">
-  <link rel="stylesheet" href="english.css?v=1">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="english.css?v=2">
   <script src="questions.js?v=1" defer></script>
   <script src="written-solutions.js?v=1" defer></script>
   <script src="../app.js?v=6" defer></script>
 </head>
 <body>
   <header class="site-header">
+    <nav class="subject-nav" aria-label="歷屆試題科目">
+      <button type="button" disabled aria-label="國文（籌備中）" title="籌備中">國文</button>
+      <a href="./" aria-current="page">英語</a>
+      <a href="../">數學</a>
+      <button type="button" disabled aria-label="社會（籌備中）" title="籌備中">社會</button>
+      <button type="button" disabled aria-label="自然（籌備中）" title="籌備中">自然</button>
+    </nav>
     <div class="header-inner">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">Aa</span><span>國中會考英語閱讀歷屆試題</span></a>
       <button type="button" class="review-toggle" id="review-toggle" aria-pressed="false">錯題本</button>

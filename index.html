@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f6f0">
-  <title>解題簿｜國中數學歷屆試題</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <title>國中會考數學歷屆試題</title>
+  <link rel="stylesheet" href="styles.css?v=8">
   <script src="questions.js?v=2" defer></script>
   <script src="solutions.js?v=2" defer></script>
   <script src="written-solutions.js?v=4" defer></script>
@@ -13,11 +13,15 @@
 </head>
 <body>
   <header class="site-header">
+    <nav class="subject-nav" aria-label="歷屆試題科目">
+      <button type="button" disabled aria-label="國文（籌備中）" title="籌備中">國文</button>
+      <a href="english/">英語</a>
+      <a href="./" aria-current="page">數學</a>
+      <button type="button" disabled aria-label="社會（籌備中）" title="籌備中">社會</button>
+      <button type="button" disabled aria-label="自然（籌備中）" title="籌備中">自然</button>
+    </nav>
     <div class="header-inner">
-      <a class="classroom-back" href="https://ssuchiehhuang.tw/math-classroom"><span aria-hidden="true">←</span> 返回數學教室</a>
-      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∑</span>解題簿</a>
-      <span class="header-divider" aria-hidden="true"></span>
-      <span class="header-subtitle">國中數學歷屆試題</span>
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∑</span><span>國中會考數學歷屆試題</span></a>
       <button type="button" class="review-toggle" id="review-toggle" aria-pressed="false">錯題本</button>
       <a class="header-source" href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
     </div>

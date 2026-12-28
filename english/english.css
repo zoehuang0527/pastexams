@@ -15,23 +15,9 @@
   border-bottom-color: #e1b94a;
 }
 
-.brand { white-space: normal; line-height: 1.3; }
-.brand-icon { flex-shrink: 0; }
+.subject-nav { border-bottom-color: #e1b94a; }
 .header-source { color: #533b09; }
 .review-toggle { color: var(--ink); }
 .filters, .question-index { background: #fffdf5; }
 .filters select, .option span, .question-nav button { border-color: var(--input-border); }
 .option input:focus-visible + span, :focus-visible { outline-color: var(--green); }
-
-@media (max-width: 650px) {
-  .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
-    padding-block: 12px;
-  }
-
-  .brand { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
-  .header-source { grid-column: 1; grid-row: 2; justify-self: start; }
-  .review-toggle { grid-column: 2; grid-row: 2; justify-self: end; }
-}
