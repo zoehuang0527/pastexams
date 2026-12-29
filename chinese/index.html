@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-review-key-prefix="pastexams:chinese:wrong-answer:v1:">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8cfb6">
+  <title>國中會考國文歷屆試題</title>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="chinese.css?v=1">
+  <script src="questions.js?v=1" defer></script>
+  <script src="written-solutions.js?v=1" defer></script>
+  <script src="../app.js?v=8" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="subject-nav" aria-label="歷屆試題科目">
+      <a href="./" aria-current="page">國文</a>
+      <a href="../english/">英語</a>
+      <a href="../">數學</a>
+      <button type="button" disabled aria-label="社會（籌備中）" title="籌備中">社會</button>
+      <a href="../science/">自然</a>
+    </nav>
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">文</span><span>國中會考國文歷屆試題</span></a>
+      <button type="button" class="review-toggle" id="review-toggle" aria-pressed="false">錯題本</button>
+      <a class="header-source" href="https://cap.rcpet.edu.tw/examination.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="panel filters" id="practice-filters" aria-label="試題篩選">
+      <h1>找題目</h1>
+      <div class="mode" role="group" aria-label="篩選模式">
+        <button type="button" id="by-year" aria-pressed="true">年份與題號</button>
+        <button type="button" id="by-topic" aria-pressed="false">知識點</button>
+      </div>
+      <label for="exam">考試類型</label>
+      <select id="exam">
+        <option value="">會考與基測</option>
+        <option value="cap">國中教育會考</option>
+        <option value="bct">國中基本學力測驗</option>
+      </select>
+      <div id="year-fields">
+        <label for="paper">年份與場次</label>
+        <select id="paper"></select>
+        <label for="number">題號</label>
+        <select id="number"></select>
+      </div>
+      <div id="topic-fields" hidden>
+        <label for="topic">知識點</label>
+        <select id="topic"></select>
+      </div>
+      <button type="button" class="text-button reset" id="reset">重設篩選</button>
+    </aside>
+    <aside class="panel filters" id="review-filters" aria-label="錯題本篩選" hidden>
+      <h2>訂正進度</h2>
+      <div class="mode" role="group" aria-label="訂正狀態">
+        <button type="button" id="review-pending" aria-pressed="true">待重練</button>
+        <button type="button" id="review-corrected" aria-pressed="false">已訂正</button>
+      </div>
+      <p class="review-note" id="review-storage" role="status">錯題紀錄保存在此瀏覽器。</p>
+    </aside>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-header">
+        <h2 id="workspace-title">歷屆試題練習</h2>
+        <p id="summary" role="status"></p>
+      </div>
+      <article class="panel question" id="question"></article>
+      <nav class="question-nav" aria-label="切換題目">
+        <button type="button" id="previous">← 上一題</button>
+        <span id="position"></span>
+        <button type="button" id="next">下一題 →</button>
+      </nav>
+    </section>
+    <aside class="panel question-index" aria-labelledby="index-title">
+      <h2 id="index-title">題目索引</h2>
+      <div id="question-list"></div>
+    </aside>
+  </main>
+  <dialog class="image-viewer" id="image-viewer" aria-labelledby="image-viewer-title">
+    <header class="image-viewer-header">
+      <h2 id="image-viewer-title">放大題圖</h2>
+      <form method="dialog"><button type="submit" autofocus>關閉</button></form>
+    </header>
+    <div class="image-viewer-scroll" role="region" aria-label="放大圖片" tabindex="0">
+      <img id="image-viewer-preview" alt="">
+    </div>
+  </dialog>
+  <template id="question-template">
+    <header class="question-header">
+      <div><p class="paper-title"></p><h3 id="active-question-title"></h3></div>
+      <div class="question-tools">
+        <a class="source-link" target="_blank" rel="noopener">原始題本 ↗</a>
+        <button class="text-button zoom" type="button" aria-pressed="false">放大題面</button>
+      </div>
+    </header>
+    <div class="question-content"></div>
+    <div class="answer"></div>
+    <div class="topic-links" aria-label="本題知識點"></div>
+  </template>
+</body>
+</html>
