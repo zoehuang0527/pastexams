@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#624209">
+  <title>115 年會考英語聽力</title>
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../english.css?v=4">
+  <link rel="stylesheet" href="listening.css?v=1">
+  <script src="questions.js?v=1" defer></script>
+  <script src="listening.js?v=1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="subject-nav" aria-label="歷屆試題科目">
+      <a href="../../chinese/">國文</a>
+      <a href="../" aria-current="page">英語</a>
+      <a href="../../">數學</a>
+      <button type="button" disabled aria-label="社會（籌備中）" title="籌備中">社會</button>
+      <a href="../../science/">自然</a>
+    </nav>
+    <div class="header-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">Aa</span><span>國中會考英語聽力歷屆試題</span></a>
+      <a class="review-toggle listening-review" id="review-link" href="?review=pending">錯題本</a>
+      <a class="header-source" href="https://cap.rcpet.edu.tw/exam/115/115exam.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
+    </div>
+    <nav class="english-mode" aria-label="英語測驗類型">
+      <a href="../">閱讀</a>
+      <a href="./" aria-current="page">聽力</a>
+    </nav>
+  </header>
+  <main class="listening-layout">
+    <h1>115 年會考英語聽力</h1>
+    <nav class="listening-parts" aria-label="測驗部分" id="parts"></nav>
+    <section id="quiz" aria-labelledby="part-title">
+      <h2 id="part-title"></h2>
+      <p id="instructions"></p>
+      <div class="panel player">
+        <label for="recording" id="recording-label"></label>
+        <audio controls preload="metadata" id="recording" aria-labelledby="recording-label"></audio>
+        <p id="audio-error" role="status" hidden>音檔無法播放，請重新整理頁面後再試。</p>
+      </div>
+      <form id="quiz-form">
+        <div id="questions"></div>
+        <button type="submit" class="answer-action" id="submit-quiz">交卷</button>
+        <a class="panel-action retry-link" id="retry-link" href="./" hidden>重做本頁</a>
+        <p id="quiz-result" role="status" tabindex="-1"></p>
+      </form>
+      <nav class="question-nav" aria-label="聽力試題切換" id="quiz-nav"></nav>
+    </section>
+    <section class="panel listening-notebook" id="notebook" aria-labelledby="notebook-title" hidden>
+      <h2 id="notebook-title">英語聽力錯題本</h2>
+      <nav class="listening-parts" aria-label="訂正狀態">
+        <a href="?review=pending" id="pending-link">待重練</a>
+        <a href="?review=corrected" id="corrected-link">已訂正</a>
+      </nav>
+      <p id="storage-note" class="review-note" role="status">英聽錯題儲存在這個瀏覽器。</p>
+      <div id="review-list"></div>
+    </section>
+  </main>
+</body>
+</html>
