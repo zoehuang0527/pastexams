@@ -1,10 +1,11 @@
 'use strict'
 
-const { papers, topics, questions } = window.examBank
+const { papers, topics, questions, topicCategories = {} } = window.examBank
 const explanationVideos = window.explanationVideos ?? {}
 const writtenSolutions = window.writtenSolutions ?? {}
 const get = id => document.getElementById(id)
 const controls = Object.fromEntries(['exam', 'paper', 'number', 'topic'].map(id => [id, get(id)]))
+const topicGroup = get('topic-group')
 const attempts = new Map()
 const reviewAttempts = new Map()
 const reviewRecords = new Map()
@@ -106,7 +107,7 @@ function setOptions(select, firstLabel, options) {
   if (options.some(([key]) => key === value)) select.value = value
 }
 
-function filterQuestions({ keepQuestion = false } = {}) {
+function filterQuestions({ keepQuestion = false, selectedTopic = controls.topic.value } = {}) {
   const examQuestions = questions.filter(question => !controls.exam.value || question.exam === controls.exam.value)
   const examPapers = Object.entries(papers).filter(([, paper]) => !controls.exam.value || paper.exam === controls.exam.value)
   setOptions(controls.paper, '所有年份與場次', examPapers.map(([key, paper]) => [key, paper.title]))
@@ -116,13 +117,19 @@ function filterQuestions({ keepQuestion = false } = {}) {
   const sortedNumbers = [...distinctNumbers].sort(([, a], [, b]) => a.kind.localeCompare(b.kind) || a.number - b.number)
   setOptions(controls.number, '所有題號', sortedNumbers.map(([key, question]) => [key, questionLabel(question)]))
 
-  const availableTopics = new Set(examQuestions.flatMap(question => question.topics))
+  const category = topicGroup?.value
+  const topicsInCategory = topicIds => topicIds.filter(key => !category || topicCategories[key] === category)
+  const availableTopics = new Set(examQuestions.flatMap(question => topicsInCategory(question.topics)))
   const topicOptions = Object.entries(topics).filter(([key]) => availableTopics.has(key))
   setOptions(controls.topic, '所有知識點', topicOptions)
+  if (availableTopics.has(selectedTopic)) controls.topic.value = selectedTopic
 
   matches = mode === 'year'
     ? yearQuestions.filter(question => !controls.number.value || `${question.kind}-${question.number}` === controls.number.value)
-    : examQuestions.filter(question => !controls.topic.value || question.topics.includes(controls.topic.value))
+    : examQuestions.filter(question => {
+      const questionTopics = topicsInCategory(question.topics)
+      return controls.topic.value ? questionTopics.includes(controls.topic.value) : !category || questionTopics.length > 0
+    })
 
   if (!keepQuestion || !matches.some(question => question.id === selectedId)) selectedId = matches[0]?.id ?? ''
   render()
@@ -453,8 +460,8 @@ function render() {
       if (reviewOpen) toggleReview()
       selectedId = question.id
       setMode('topic')
-      controls.topic.value = key
-      filterQuestions({ keepQuestion: true })
+      if (topicGroup) topicGroup.value = topicCategories[key] ?? ''
+      filterQuestions({ keepQuestion: true, selectedTopic: key })
       controls.topic.focus()
     })
     links.append(chip)
@@ -530,8 +537,10 @@ controls.exam.addEventListener('change', () => { controls.paper.value = ''; cont
 controls.paper.addEventListener('change', () => { controls.number.value = ''; filterQuestions() })
 controls.number.addEventListener('change', () => filterQuestions())
 controls.topic.addEventListener('change', () => filterQuestions())
+topicGroup?.addEventListener('change', () => filterQuestions())
 get('reset').addEventListener('click', () => {
   for (const control of Object.values(controls)) control.value = ''
+  if (topicGroup) topicGroup.value = ''
   filterQuestions()
 })
 get('previous').addEventListener('click', () => {
