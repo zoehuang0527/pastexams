@@ -46,7 +46,7 @@
 
 在此目錄執行 `python3 -m http.server 8000` 後開啟 [本機網站](http://localhost:8000)，可完整測試錯題本的跨分頁保存。
 
-網站使用靜態檔案，部署時一併提供 `index.html`、`styles.css`、`app.js`、`questions.js`、`solutions.js`、`written-solutions.js` 和 `question-images/`。如要將網站公開給兒童使用，請依 [YouTube 嵌入影片說明](https://support.google.com/youtube/answer/171780) 設定網站。
+網站使用靜態檔案，部署時一併提供 `index.html`、`styles.css`、`math.css`、`app.js`、`questions.js`、`solutions.js`、`written-solutions.js` 和 `question-images/`。如要將網站公開給兒童使用，請依 [YouTube 嵌入影片說明](https://support.google.com/youtube/answer/171780) 設定網站。
 
 詳見 [官方試題來源](sources.md)。題面保留官方題本的公式、圖表及選項。知識點為本網站依各題內容整理。
 

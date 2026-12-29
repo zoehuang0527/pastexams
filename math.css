@@ -1,0 +1,29 @@
+:root {
+  --ink: #182f27;
+  --muted: #51685c;
+  --green: #235443;
+  --light-green: #e3efe8;
+  --line: #d4e3db;
+  --paper: #fff;
+  --background: #eff5f1;
+  --header-green: #173c31;
+  --header-border: #43685a;
+  --header-text: #f4faf6;
+  --input-border: #b7cdc0;
+}
+
+.site-header { background: var(--header-green); }
+.site-header, .subject-nav { border-bottom-color: var(--header-border); }
+.site-header :is(.brand, .header-source, .subject-nav a, .subject-nav button) {
+  color: var(--header-text);
+}
+.site-header .subject-nav a:is(:hover, [aria-current="page"]),
+.brand-icon {
+  background: var(--light-green);
+  color: var(--header-green);
+}
+.review-toggle { color: var(--header-green); border-color: var(--light-green); }
+.filters, .question-index { background: #fafffc; }
+.filters select, .option span, .question-nav button { border-color: var(--input-border); }
+.option input:focus-visible + span, :focus-visible { outline-color: var(--green); }
+.site-header :focus-visible { outline-color: var(--header-text); }
