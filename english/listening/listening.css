@@ -4,6 +4,7 @@
 .listening-layout p { line-height: 1.65; }
 #instructions { margin: 6px 0 12px; color: var(--muted); }
 .listening-parts { display: flex; flex-wrap: wrap; gap: 8px; }
+.listening-years { margin-bottom: 14px; }
 .listening-parts a, .retry-link, #quiz-nav a {
   display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
@@ -18,7 +19,7 @@
 }
 .player label { display: block; color: var(--green); font-size: 14px; font-weight: 700; }
 .player audio { display: block; width: 100%; margin-top: 4px; }
-#audio-error { margin: 4px 0; }
+#audio-note, #audio-error { margin: 4px 0; }
 .listening-question { min-width: 0; margin: 0 0 14px; padding: 12px 16px 16px; scroll-margin-top: 108px; }
 .listening-question legend { padding-inline: 5px; font-size: 17px; font-weight: 800; }
 .listening-choices { display: grid; gap: 8px; }
@@ -46,6 +47,7 @@
 .listening-notebook .review-note { margin: 12px 0; }
 .listening-notebook ul { padding-inline-start: 22px; }
 .listening-notebook li { padding-block: 5px; }
+.listening-notebook h3 { margin: 14px 0 5px; font-size: 16px; }
 @media (max-width: 650px) {
   .listening-layout { padding: 14px 13px 34px; }
   .listening-question { padding-inline: 10px; }

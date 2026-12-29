@@ -1,4 +1,4 @@
-window.listeningPaper = {
+window.listeningPapers = { 115: {
   year: 115,
   parts: [
     { title: '辨識句意', first: 1, last: 3, instruction: '聽句子，選出符合敘述的圖片。' },
@@ -112,4 +112,4 @@ window.listeningPaper = {
       explanation: '三位受訪者雖然各自談到塞車、等火車或縮短通勤時間，評價卻一致，都期待鐵路地下化改善交通。'
     }
   ]
-}
+} }

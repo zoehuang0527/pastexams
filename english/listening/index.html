@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#624209">
-  <title>115 年會考英語聽力</title>
+  <title>國中會考英語聽力歷屆試題</title>
   <link rel="stylesheet" href="../../styles.css?v=13">
   <link rel="stylesheet" href="../english.css?v=4">
-  <link rel="stylesheet" href="listening.css?v=1">
-  <script src="questions.js?v=1" defer></script>
-  <script src="listening.js?v=1" defer></script>
+  <link rel="stylesheet" href="listening.css?v=2">
+  <script src="questions.js?v=2" defer></script>
+  <script src="past-papers.js?v=1" defer></script>
+  <script src="listening.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -23,7 +24,7 @@
     <div class="header-inner">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">Aa</span><span>國中會考英語聽力歷屆試題</span></a>
       <a class="review-toggle listening-review" id="review-link" href="?review=pending">錯題本</a>
-      <a class="header-source" href="https://cap.rcpet.edu.tw/exam/115/115exam.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
+      <a class="header-source" id="official-source" href="https://cap.rcpet.edu.tw/exam/115/115exam.html" target="_blank" rel="noopener">官方試題來源 ↗</a>
     </div>
     <nav class="english-mode" aria-label="英語測驗類型">
       <a href="../">閱讀</a>
@@ -31,7 +32,8 @@
     </nav>
   </header>
   <main class="listening-layout">
-    <h1>115 年會考英語聽力</h1>
+    <h1 id="paper-title">115 年會考英語聽力</h1>
+    <nav class="listening-parts listening-years" aria-label="會考年度" id="years"></nav>
     <nav class="listening-parts" aria-label="測驗部分" id="parts"></nav>
     <section id="quiz" aria-labelledby="part-title">
       <h2 id="part-title"></h2>
@@ -39,6 +41,7 @@
       <div class="panel player">
         <label for="recording" id="recording-label"></label>
         <audio controls preload="metadata" id="recording" aria-labelledby="recording-label"></audio>
+        <p id="audio-note" hidden></p>
         <p id="audio-error" role="status" hidden>音檔無法播放，請重新整理頁面後再試。</p>
       </div>
       <form id="quiz-form">

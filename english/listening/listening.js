@@ -1,8 +1,10 @@
 'use strict'
 
-const { year, parts, questions } = window.listeningPaper
+const papers = window.listeningPapers
+const years = Object.keys(papers).map(Number).sort((a, b) => b - a)
 const get = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
+const { year, parts, questions, assetBase = '' } = papers[Number(params.get('year'))] ?? papers[years[0]]
 const partNumber = [1, 2, 3].includes(Number(params.get('part'))) ? Number(params.get('part')) : 1
 const part = parts[partNumber - 1]
 const requestedQuestion = Number(params.get('question'))
@@ -10,24 +12,23 @@ const currentQuestion = partNumber === 3 && Number.isInteger(requestedQuestion) 
   requestedQuestion >= part.first && requestedQuestion <= part.last ? requestedQuestion : part.first
 const showCorrected = params.get('review') === 'corrected'
 const reviewOpen = showCorrected || params.get('review') === 'pending'
-const keyPrefix = `pastexams:english-listening:wrong-answer:v1:cap${year}-q`
+const keyPrefix = 'pastexams:english-listening:wrong-answer:v1:cap'
 const unsavedReviews = new Map()
 let storageUnavailable = false
 
-function partUrl(partIndex, questionNumber) {
-  return `?part=${partIndex}${questionNumber ? `&question=${questionNumber}` : ''}`
+function partUrl(partIndex, questionNumber, paperYear = year) {
+  return `?year=${paperYear}&part=${partIndex}${questionNumber ? `&question=${questionNumber}` : ''}`
 }
 
-function questionUrl(number) {
-  const index = parts.findIndex(group => number >= group.first && number <= group.last) + 1
-  return index === 3 ? partUrl(index, number) : `${partUrl(index)}#q${number}`
+function reviewKey(paperYear, number) {
+  return `${keyPrefix}${paperYear}-q${number}`
 }
 
-function readReview(number) {
-  if (unsavedReviews.has(number)) return unsavedReviews.get(number)
+function readReview(key) {
+  if (unsavedReviews.has(key)) return unsavedReviews.get(key)
   let value
   try {
-    value = localStorage.getItem(keyPrefix + number)
+    value = localStorage.getItem(key)
   } catch {
     storageUnavailable = true
     return
@@ -42,19 +43,18 @@ function readReview(number) {
 }
 
 async function recordAnswer(question, correct) {
-  const number = question.number
-  const key = keyPrefix + number
+  const key = reviewKey(year, question.number)
   function save() {
-    const prior = readReview(number)
+    const prior = readReview(key)
     if (correct && (!prior || prior.corrected)) return
     const wrongCount = correct ? prior.wrongCount :
       Math.min((prior?.wrongCount ?? 0) + 1, Number.MAX_SAFE_INTEGER)
     const record = { wrongCount, corrected: correct }
     try {
       localStorage.setItem(key, JSON.stringify(record))
-      unsavedReviews.delete(number)
+      unsavedReviews.delete(key)
     } catch {
-      unsavedReviews.set(number, record)
+      unsavedReviews.set(key, record)
       storageUnavailable = true
     }
   }
@@ -75,10 +75,14 @@ function link(text, href, current = false) {
 }
 
 function renderNotebook() {
-  const records = questions.flatMap(question => {
-    const record = readReview(question.number)
-    return record ? [{ question, record }] : []
-  })
+  const recordsByYear = years.map(paperYear => ({
+    paperYear,
+    records: papers[paperYear].questions.flatMap(question => {
+      const record = readReview(reviewKey(paperYear, question.number))
+      return record ? [{ question, record }] : []
+    })
+  }))
+  const records = recordsByYear.flatMap(group => group.records)
   const pending = records.filter(({ record }) => !record.corrected).length
   get('pending-link').textContent = `待重練（${pending}）`
   get('corrected-link').textContent = `已訂正（${records.length - pending}）`
@@ -87,21 +91,31 @@ function renderNotebook() {
     : '英聽錯題儲存在這個瀏覽器。'
 
   const target = get('review-list')
-  const visible = records.filter(({ record }) => record.corrected === showCorrected)
-  if (!visible.length) {
+  if (showCorrected ? records.length === pending : pending === 0) {
     target.textContent = showCorrected ? '還沒有已訂正的題目。' : '目前沒有待重練的題目。交卷後，答錯的題目會出現在這裡。'
     return
   }
 
-  const list = document.createElement('ul')
-  for (const { question, record } of visible) {
-    const group = parts.find(item => question.number >= item.first && question.number <= item.last)
-    const item = document.createElement('li')
-    item.append(link(`第 ${question.number} 題 · ${group.title}`, questionUrl(question.number)),
-      `（答錯 ${record.wrongCount} 次）`)
-    list.append(item)
+  target.replaceChildren()
+  for (const { paperYear, records } of recordsByYear) {
+    const rows = records.filter(({ record }) => record.corrected === showCorrected)
+    if (!rows.length) continue
+    const heading = document.createElement('h3')
+    heading.textContent = `${paperYear} 年會考`
+    const list = document.createElement('ul')
+    for (const { question, record } of rows) {
+      const index = papers[paperYear].parts.findIndex(group =>
+        question.number >= group.first && question.number <= group.last)
+      const group = papers[paperYear].parts[index]
+      const href = index === 2 ? partUrl(index + 1, question.number, paperYear)
+        : `${partUrl(index + 1, null, paperYear)}#q${question.number}`
+      const item = document.createElement('li')
+      item.append(link(`第 ${question.number} 題 · ${group.title}`, href),
+        `（答錯 ${record.wrongCount} 次）`)
+      list.append(item)
+    }
+    target.append(heading, list)
   }
-  target.replaceChildren(list)
 }
 
 function questionField(question) {
@@ -123,7 +137,7 @@ function questionField(question) {
     option.append(input, document.createTextNode(letter))
     if (question.images) {
       const image = document.createElement('img')
-      image.src = `images/q-${question.number}-${letter.toLowerCase()}.webp`
+      image.src = `${assetBase}images/q-${question.number}-${letter.toLowerCase()}.webp`
       image.alt = question.images[index]
       image.width = 435
       image.height = 435
@@ -163,13 +177,19 @@ function renderQuiz() {
     ? `第 ${currentQuestion} 題官方音檔`
     : `第 ${part.first}–${part.last} 題官方播音`
   const audio = get('recording')
-  audio.src = onLastPart ? `audio/q-${currentQuestion}.mp3` : `audio/part-${partNumber}.mp3`
+  audio.src = `${assetBase}audio/${onLastPart ? `q-${currentQuestion}` : `part-${partNumber}`}.mp3`
   audio.addEventListener('error', () => { get('audio-error').hidden = false })
   window.addEventListener('pagehide', () => audio.pause())
 
   const pageQuestions = questions.filter(question => onLastPart
     ? question.number === currentQuestion
     : question.number >= part.first && question.number <= part.last)
+  const audioNote = pageQuestions[0].audioNote
+  if (audioNote) {
+    get('audio-note').textContent = audioNote
+    get('audio-note').hidden = false
+    audio.setAttribute('aria-describedby', 'audio-note')
+  }
   get('questions').replaceChildren(...pageQuestions.map(questionField))
   if (location.hash && /^#q\d+$/.test(location.hash)) {
     get(location.hash.slice(1))?.scrollIntoView({ block: 'start' })
@@ -215,6 +235,10 @@ function renderQuiz() {
 }
 
 const partLabels = ['第一部分', '第二部分', '第三部分']
+get('paper-title').textContent = reviewOpen ? '會考英語聽力' : `${year} 年會考英語聽力`
+document.title = reviewOpen ? '會考英語聽力錯題本' : `${year} 年會考英語聽力`
+get('official-source').href = `https://cap.rcpet.edu.tw/exam/${year}/${year}exam.html`
+get('years').replaceChildren(...years.map(value => link(`${value} 年`, partUrl(1, null, value), !reviewOpen && value === year)))
 get('parts').replaceChildren(...parts.map((entry, index) => link(
   `${partLabels[index]} · ${entry.title}`, partUrl(index + 1), !reviewOpen && index + 1 === partNumber
 )))
@@ -222,6 +246,7 @@ get('quiz').hidden = reviewOpen
 get('notebook').hidden = !reviewOpen
 
 if (reviewOpen) {
+  get('parts').hidden = true
   get('review-link').setAttribute('aria-current', 'page')
   get(showCorrected ? 'corrected-link' : 'pending-link').setAttribute('aria-current', 'page')
   renderNotebook()
