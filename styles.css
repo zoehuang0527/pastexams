@@ -81,13 +81,35 @@ a { color: var(--green); }
 .zoom { font-size: 13px; }
 .source-link { margin-top: 4px; font-size: 13px; white-space: nowrap; text-underline-offset: 4px; }
 .question-content { padding: 20px 0; }
-.question-content img { display: block; width: 100%; height: auto; max-width: 740px; margin: 0 auto; }
-.question-content img + img { margin-top: 12px; }
+.question-image {
+  display: block; width: 100%; max-width: 740px; margin: 0 auto; padding: 0;
+  border: 0; background: transparent; cursor: zoom-in;
+}
+.question-image img { display: block; width: 100%; height: auto; }
+.question-image + .question-image, .question-content summary + .question-image { margin-top: 12px; }
 .question-content details { margin-bottom: 16px; }
 .question-content summary { cursor: pointer; font-weight: 700; color: var(--green); }
-.question-content summary + img { margin-top: 12px; }
 .question-content.zoomed { overflow-x: auto; }
-.question-content.zoomed img { width: max(100%, 900px); max-width: none; }
+.question-content.zoomed .question-image { width: max(100%, 900px); max-width: none; }
+body:has(.image-viewer[open]) { overflow: hidden; }
+.image-viewer {
+  width: min(96vw, 1600px); max-width: none; max-height: 94dvh; padding: 0;
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  background: #fff; color: var(--ink);
+}
+.image-viewer[open] { display: flex; flex-direction: column; }
+.image-viewer::backdrop { background: rgb(15 18 16 / 78%); }
+.image-viewer-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.image-viewer-header h2 { font-size: 16px; margin: 0; }
+.image-viewer-header button {
+  min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--light-green); color: var(--green); font-weight: 700; white-space: nowrap;
+}
+.image-viewer-scroll { overflow: auto; overscroll-behavior: contain; }
+.image-viewer-scroll img { display: block; width: 100%; height: auto; }
 .answer fieldset { padding: 0; margin: 0; border: 0; }
 .answer legend, .answer label[for="work"] { display: block; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
 .answer-options { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }

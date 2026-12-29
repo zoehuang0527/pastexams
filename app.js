@@ -417,10 +417,7 @@ function render() {
     summary.textContent = '題組閱讀材料'
     passage.append(summary)
     question.passage.forEach((path, index) => {
-      const image = document.createElement('img')
-      image.src = path
-      image.alt = `題組閱讀材料（${index + 1}/${question.passage.length}）`
-      passage.append(image)
+      passage.append(questionImage(path, `題組閱讀材料（${index + 1}/${question.passage.length}）`))
     })
     content.append(passage)
   }
@@ -441,12 +438,10 @@ function render() {
     }
   })
   question.images.forEach((path, imageIndex) => {
-    const image = document.createElement('img')
-    image.src = path
-    image.alt = question.images.length > 1
+    const label = question.images.length > 1
       ? `${questionLabel(question)}題面（${imageIndex + 1}/${question.images.length}）`
       : `${questionLabel(question)}原卷題面與附圖`
-    content.append(image)
+    content.append(questionImage(path, label))
   })
   answerArea(question, fragment.querySelector('.answer'))
   const links = fragment.querySelector('.topic-links')
@@ -465,6 +460,28 @@ function render() {
     links.append(chip)
   }
   target.replaceChildren(fragment)
+}
+
+function questionImage(path, label) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'question-image'
+  button.setAttribute('aria-label', `放大${label}`)
+  button.setAttribute('aria-haspopup', 'dialog')
+  const image = document.createElement('img')
+  image.src = path
+  image.alt = label
+  button.append(image)
+  button.addEventListener('click', () => {
+    const viewer = get('image-viewer')
+    const preview = get('image-viewer-preview')
+    get('image-viewer-title').textContent = label
+    preview.src = image.src
+    preview.alt = label
+    viewer.showModal()
+    preview.parentElement.scrollTop = 0
+  })
+  return button
 }
 
 function toggleReview() {

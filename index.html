@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f6f0">
   <title>國中會考數學歷屆試題</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="questions.js?v=2" defer></script>
   <script src="solutions.js?v=2" defer></script>
   <script src="written-solutions.js?v=4" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=7" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -76,6 +76,15 @@
       <div id="question-list"></div>
     </aside>
   </main>
+  <dialog class="image-viewer" id="image-viewer" aria-labelledby="image-viewer-title">
+    <header class="image-viewer-header">
+      <h2 id="image-viewer-title">放大題圖</h2>
+      <form method="dialog"><button type="submit" autofocus>關閉</button></form>
+    </header>
+    <div class="image-viewer-scroll" role="region" aria-label="放大圖片" tabindex="0">
+      <img id="image-viewer-preview" alt="">
+    </div>
+  </dialog>
   <template id="question-template">
     <header class="question-header">
       <div><p class="paper-title"></p><h3 id="active-question-title"></h3></div>
