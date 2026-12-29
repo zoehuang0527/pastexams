@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#624209">
   <title>國中會考英語閱讀歷屆試題</title>
-  <link rel="stylesheet" href="../styles.css?v=11">
+  <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="english.css?v=3">
   <script src="questions.js?v=1" defer></script>
   <script src="written-solutions.js?v=1" defer></script>
-  <script src="../app.js?v=8" defer></script>
+  <script src="../app.js?v=9" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -64,10 +64,12 @@
     <aside class="panel filters" id="review-filters" aria-label="錯題本篩選" hidden>
       <h2>訂正進度</h2>
       <div class="filter-controls">
-        <div class="mode" role="group" aria-label="訂正狀態">
+        <div class="mode" id="review-status-controls" role="group" aria-label="訂正狀態">
           <button type="button" id="review-pending" aria-pressed="true">待重練</button>
           <button type="button" id="review-corrected" aria-pressed="false">已訂正</button>
         </div>
+        <button type="button" class="panel-action" id="review-start">開始重練</button>
+        <button type="button" class="panel-action" id="review-end" hidden>結束重練</button>
         <p class="review-note" id="review-storage" role="status">錯題紀錄保存在此瀏覽器。</p>
       </div>
     </aside>
@@ -77,13 +79,17 @@
         <p id="summary" role="status"></p>
       </div>
       <article class="panel question" id="question"></article>
-      <nav class="question-nav" aria-label="切換題目">
+      <section class="panel question" id="review-result" aria-labelledby="review-result-title" hidden>
+        <h3 id="review-result-title" tabindex="-1">本次重練結果</h3>
+        <p id="review-result-detail" role="status"></p>
+      </section>
+      <nav class="question-nav" id="question-nav" aria-label="切換題目">
         <button type="button" id="previous">← 上一題</button>
         <span id="position"></span>
         <button type="button" id="next">下一題 →</button>
       </nav>
     </section>
-    <aside class="panel question-index" aria-labelledby="index-title">
+    <aside class="panel question-index" id="question-index" aria-labelledby="index-title">
       <h2 id="index-title">題目索引</h2>
       <div id="question-list"></div>
     </aside>
@@ -97,12 +103,33 @@
       <img id="image-viewer-preview" alt="">
     </div>
   </dialog>
+  <dialog class="projection" id="projection" aria-labelledby="projection-title">
+    <header class="projection-header">
+      <h2 id="projection-title"></h2>
+      <div class="projection-actions">
+        <button type="button" id="projection-previous" aria-label="投影上一題">← 上一題</button>
+        <button type="button" id="projection-next" aria-label="投影下一題">下一題 →</button>
+        <button type="button" id="projection-reveal" aria-expanded="false" aria-controls="projection-solution">顯示答案與詳解</button>
+        <form method="dialog"><button type="submit" autofocus>結束投影</button></form>
+      </div>
+    </header>
+    <div class="projection-body" id="projection-body" role="region" aria-label="投影題面" tabindex="0"></div>
+  </dialog>
+  <dialog class="jump-dialog" id="jump-dialog" aria-labelledby="jump-title">
+    <header class="image-viewer-header">
+      <h2 id="jump-title">跳題</h2>
+      <form method="dialog"><button type="submit" autofocus>關閉</button></form>
+    </header>
+    <div class="jump-body" id="jump-body" role="region" aria-label="題目索引" tabindex="0"></div>
+  </dialog>
   <template id="question-template">
     <header class="question-header">
       <div><p class="paper-title"></p><h3 id="active-question-title"></h3></div>
       <div class="question-tools">
         <a class="source-link" target="_blank" rel="noopener">原始題本 ↗</a>
         <button class="text-button zoom" type="button" aria-pressed="false">放大題面</button>
+        <button class="panel-action project" type="button" aria-haspopup="dialog">投影模式</button>
+        <button class="panel-action jump" type="button" aria-haspopup="dialog">跳題</button>
       </div>
     </header>
     <div class="question-content"></div>

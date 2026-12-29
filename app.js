@@ -18,8 +18,11 @@ let selectedId = ''
 let matches = []
 let reviewOpen = false
 let showCorrected = false
+let reviewSession = null
 let practiceSelection = ''
 let storageUnavailable = false
+let projectedQuestions = []
+let projectedIndex = 0
 
 function readReviewRecord(id) {
   if (unsavedReviewIds.has(id)) return reviewRecords.get(id)
@@ -80,14 +83,21 @@ async function recordReviewAnswer(id, correct) {
 function refreshReviewList() {
   matches = choiceQuestions.filter(question => reviewRecords.get(question.id)?.corrected === showCorrected)
   const correctedCount = [...reviewRecords.values()].filter(record => record.corrected).length
-  get('review-pending').textContent = `待重練（${reviewRecords.size - correctedCount}）`
+  const pendingCount = reviewRecords.size - correctedCount
+  get('review-pending').textContent = `待重練（${pendingCount}）`
   get('review-corrected').textContent = `已訂正（${correctedCount}）`
+  get('review-start').disabled = showCorrected || pendingCount === 0
+  if (reviewSession?.finished) {
+    const { answered, corrected, queue } = reviewSession
+    get('review-result-detail').textContent = `本次完成 ${answered}／${queue.length} 題，訂正 ${corrected} 題。錯題本還有 ${pendingCount} 題待重練。`
+  }
   get('review-storage').textContent = storageUnavailable
     ? '瀏覽器目前無法儲存錯題，新紀錄只能暫存在此分頁。'
     : '錯題紀錄保存在此瀏覽器。'
 }
 
 function selectReviewList(corrected) {
+  reviewSession = null
   showCorrected = corrected
   get('review-pending').setAttribute('aria-pressed', String(!corrected))
   get('review-corrected').setAttribute('aria-pressed', String(corrected))
@@ -95,6 +105,20 @@ function selectReviewList(corrected) {
   refreshReviewList()
   selectedId = matches[0]?.id ?? ''
   render()
+}
+
+function startReviewSession() {
+  if (!reviewOpen || showCorrected || reviewSession || !matches.length) return
+  reviewAttempts.clear()
+  reviewSession = { queue: [...matches], answered: 0, corrected: 0, finished: false }
+  openQuestion(reviewSession.queue[0].id, true)
+}
+
+function finishReviewSession() {
+  reviewSession.finished = true
+  refreshReviewList()
+  render()
+  get('review-result-title').focus()
 }
 
 function questionLabel(question) {
@@ -143,7 +167,7 @@ function setMode(value) {
   get('topic-fields').hidden = mode !== 'topic'
 }
 
-function explanationPanel(question) {
+function explanationPanel(question, panelId = 'answer-explanation') {
   const course = explanationVideos[question.paper]
   const videoEntry = (question.kind === 'written' ? course?.written : course?.videos)?.[question.number - 1]
   const video = typeof videoEntry === 'string' ? { id: videoEntry } : videoEntry
@@ -151,7 +175,7 @@ function explanationPanel(question) {
   const panel = document.createElement('section')
   panel.className = 'explanation'
   panel.hidden = true
-  panel.id = 'answer-explanation'
+  panel.id = panelId
 
   return {
     panel,
@@ -162,7 +186,7 @@ function explanationPanel(question) {
       if (!visible) return
 
       const title = document.createElement('h4')
-      title.id = 'explanation-title'
+      title.id = `${panelId}-title`
       title.textContent = steps || video ? '本題詳解' : '本題參考答案'
       panel.setAttribute('aria-labelledby', title.id)
       panel.append(title)
@@ -300,6 +324,7 @@ function answerArea(question, target) {
     radio.name = 'choice'
     radio.value = letter
     radio.checked = attempt.choice === letter
+    radio.disabled = Boolean(reviewSession && attempt.checked)
     const text = document.createElement('span')
     text.textContent = letter
     radio.addEventListener('change', () => {
@@ -315,12 +340,18 @@ function answerArea(question, target) {
 
   check.addEventListener('click', async () => {
     const choice = attempt.choice
+    const session = reviewSession
     check.disabled = true
     attempt.checked = true
+    if (session) fieldset.disabled = true
     const corrected = await recordReviewAnswer(question.id, isCorrect(choice))
     if (attempt.checked && attempt.choice === choice) {
       attempt.corrected = corrected
       showFeedback()
+    }
+    if (session && session === reviewSession) {
+      session.answered++
+      if (corrected) session.corrected++
     }
     if (reviewOpen) {
       refreshReviewList()
@@ -376,7 +407,11 @@ function renderIndex() {
       }
       button.setAttribute('aria-label', label)
       if (question.id === selectedId) button.setAttribute('aria-current', 'true')
-      button.addEventListener('click', () => openQuestion(question.id, true))
+      button.addEventListener('click', () => {
+        const jump = get('jump-dialog')
+        if (jump.open) jump.close()
+        openQuestion(question.id, true)
+      })
       grid.append(button)
     }
     section.append(title, grid)
@@ -389,6 +424,25 @@ function getSelectedQuestion() {
 }
 
 function renderProgress(question) {
+  const inSession = Boolean(reviewSession)
+  const finished = Boolean(reviewSession?.finished)
+  get('review-status-controls').hidden = inSession
+  get('review-start').hidden = inSession
+  get('review-end').hidden = !inSession
+  get('review-end').textContent = finished ? '返回錯題本' : '結束重練'
+  get('question-index').hidden = inSession
+  get('question-nav').hidden = finished
+  get('question').hidden = finished
+  get('review-result').hidden = !finished
+  get('previous').hidden = inSession
+  if (reviewSession) {
+    const { queue, answered } = reviewSession
+    get('summary').textContent = finished ? '' : `本次重練共 ${queue.length} 題`
+    get('position').textContent = finished ? '' : `${queue.indexOf(question) + 1} / ${queue.length}`
+    get('next').disabled = !question || answered <= queue.indexOf(question)
+    get('next').textContent = answered === queue.length ? '查看結果' : '重練下一題 →'
+    return
+  }
   const index = matches.findIndex(question => question.id === selectedId)
   get('summary').textContent = `共 ${matches.length} 題`
   get('position').textContent = index >= 0 ? `${index + 1} / ${matches.length}` : ''
@@ -402,6 +456,10 @@ function render() {
   const question = getSelectedQuestion()
   const target = get('question')
   renderProgress(question)
+  if (reviewSession?.finished) {
+    target.replaceChildren()
+    return
+  }
   if (!question) {
     target.textContent = reviewOpen
       ? (showCorrected ? '還沒有已訂正的題目。' : '目前沒有待重練的題目。答錯的題目會自動出現在這裡。')
@@ -417,17 +475,11 @@ function render() {
   sourceLink.href = paper.source
   if (paper.exam === 'bct' || paper.sourceFormat === 'zip') sourceLink.textContent = '官方題本 ZIP ↗'
   const content = fragment.querySelector('.question-content')
-  if (question.passage?.length) {
-    const passage = document.createElement('details')
-    passage.open = true
-    const summary = document.createElement('summary')
-    summary.textContent = '題組閱讀材料'
-    passage.append(summary)
-    question.passage.forEach((path, index) => {
-      passage.append(questionImage(path, `題組閱讀材料（${index + 1}/${question.passage.length}）`))
-    })
-    content.append(passage)
-  }
+  renderQuestionContent(question, content)
+  fragment.querySelector('.project').addEventListener('click', () => openProjection(question))
+  const jump = fragment.querySelector('.jump')
+  jump.hidden = Boolean(reviewSession)
+  jump.addEventListener('click', openJumpIndex)
   const zoom = fragment.querySelector('.zoom')
   zoom.addEventListener('click', () => {
     const expanded = content.classList.toggle('zoomed')
@@ -443,12 +495,6 @@ function render() {
       content.removeAttribute('aria-label')
       content.scrollLeft = 0
     }
-  })
-  question.images.forEach((path, imageIndex) => {
-    const label = question.images.length > 1
-      ? `${questionLabel(question)}題面（${imageIndex + 1}/${question.images.length}）`
-      : `${questionLabel(question)}原卷題面與附圖`
-    content.append(questionImage(path, label))
   })
   answerArea(question, fragment.querySelector('.answer'))
   const links = fragment.querySelector('.topic-links')
@@ -468,6 +514,110 @@ function render() {
   }
   target.replaceChildren(fragment)
 }
+
+function renderQuestionContent(question, content) {
+  if (question.passage?.length) {
+    const passage = document.createElement('details')
+    passage.open = true
+    const summary = document.createElement('summary')
+    summary.textContent = '題組閱讀材料'
+    passage.append(summary)
+    question.passage.forEach((path, index) => {
+      passage.append(questionImage(path, `題組閱讀材料（${index + 1}/${question.passage.length}）`))
+    })
+    content.append(passage)
+  }
+  question.images.forEach((path, index) => {
+    const label = question.images.length > 1
+      ? `${questionLabel(question)}題面（${index + 1}/${question.images.length}）`
+      : `${questionLabel(question)}原卷題面與附圖`
+    content.append(questionImage(path, label))
+  })
+}
+
+function openJumpIndex() {
+  const dialog = get('jump-dialog')
+  const body = get('jump-body')
+  body.append(get('question-list'))
+  dialog.showModal()
+  body.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
+}
+
+get('jump-dialog').addEventListener('close', () => {
+  if (!get('jump-dialog').open) get('question-index').append(get('question-list'))
+})
+
+function renderProjection() {
+  const question = projectedQuestions[projectedIndex]
+  const body = get('projection-body')
+  const content = document.createElement('div')
+  content.className = 'question-content'
+  renderQuestionContent(question, content)
+  const solution = document.createElement('section')
+  solution.id = 'projection-solution'
+  solution.hidden = true
+  body.replaceChildren(content, solution)
+  body.scrollTop = 0
+  get('projection-title').textContent = `${papers[question.paper].title}・${questionLabel(question)}`
+  get('projection-previous').disabled = projectedIndex === 0
+  get('projection-next').disabled = projectedIndex === projectedQuestions.length - 1
+  get('projection-reveal').setAttribute('aria-expanded', 'false')
+  get('projection-reveal').textContent = question.kind === 'written' ? '顯示詳解' : '顯示答案與詳解'
+}
+
+function openProjection(question) {
+  projectedQuestions = !reviewSession && matches.includes(question) ? [...matches] : [question]
+  projectedIndex = projectedQuestions.indexOf(question)
+  renderProjection()
+  get('projection').showModal()
+  get('projection-body').scrollTop = 0
+}
+
+function stepProjection(direction) {
+  const next = projectedIndex + direction
+  if (next < 0 || next >= projectedQuestions.length) return
+  const focusedControl = document.activeElement
+  projectedIndex = next
+  renderProjection()
+  if (focusedControl?.disabled) get('projection-body').focus({ preventScroll: true })
+}
+
+get('projection-previous').addEventListener('click', () => stepProjection(-1))
+get('projection-next').addEventListener('click', () => stepProjection(1))
+get('projection-reveal').addEventListener('click', () => {
+  const question = projectedQuestions[projectedIndex]
+  const solution = get('projection-solution')
+  const expanded = solution.hidden
+  const button = get('projection-reveal')
+  solution.hidden = !expanded
+  button.setAttribute('aria-expanded', String(expanded))
+  button.textContent = `${expanded ? '收起' : '顯示'}${question.kind === 'written' ? '' : '答案與'}詳解`
+  solution.replaceChildren()
+  if (!expanded) {
+    get('projection-body').scrollTop = 0
+    return
+  }
+  if (question.kind === 'choice') {
+    const answer = document.createElement('p')
+    answer.className = 'projection-answer'
+    answer.textContent = question.allCredit ? `本題官方一律給分。參考答案為 ${question.answer}。` : `正確答案是 ${question.answer}`
+    solution.append(answer)
+  }
+  const explanation = explanationPanel(question, 'projected-explanation')
+  explanation.show(true)
+  solution.append(explanation.panel)
+  solution.scrollIntoView({ block: 'start' })
+})
+get('projection').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || get('image-viewer').open) return
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault()
+    stepProjection(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+})
+get('projection').addEventListener('close', () => {
+  if (!get('projection').open) get('projection-body').replaceChildren()
+})
 
 function questionImage(path, label) {
   const button = document.createElement('button')
@@ -501,6 +651,7 @@ function toggleReview() {
     practiceSelection = selectedId
     selectReviewList(false)
   } else {
+    reviewSession = null
     selectedId = practiceSelection
     filterQuestions({ keepQuestion: true })
   }
@@ -509,6 +660,15 @@ function toggleReview() {
 get('review-toggle').addEventListener('click', toggleReview)
 get('review-pending').addEventListener('click', () => selectReviewList(false))
 get('review-corrected').addEventListener('click', () => selectReviewList(true))
+get('review-start').addEventListener('click', startReviewSession)
+get('review-end').addEventListener('click', () => {
+  if (reviewSession?.finished) {
+    selectReviewList(false)
+    get('review-pending').focus()
+  } else if (reviewSession) {
+    finishReviewSession()
+  }
+})
 
 window.addEventListener('storage', event => {
   if (event.storageArea !== localStorage) return
@@ -548,6 +708,12 @@ get('previous').addEventListener('click', () => {
   if (previous) openQuestion(previous.id)
 })
 get('next').addEventListener('click', () => {
+  if (reviewSession) {
+    const next = reviewSession.queue[reviewSession.answered]
+    if (next) openQuestion(next.id, true)
+    else finishReviewSession()
+    return
+  }
   const next = matches[matches.findIndex(question => question.id === selectedId) + 1]
   if (next) openQuestion(next.id)
 })
