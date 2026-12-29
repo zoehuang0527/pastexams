@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8d86a">
   <title>國中會考英語閱讀歷屆試題</title>
-  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../styles.css?v=10">
   <link rel="stylesheet" href="english.css?v=2">
   <script src="questions.js?v=1" defer></script>
   <script src="written-solutions.js?v=1" defer></script>
@@ -29,35 +29,47 @@
   <main class="layout">
     <aside class="panel filters" id="practice-filters" aria-label="試題篩選">
       <h1>找題目</h1>
-      <div class="mode" role="group" aria-label="篩選模式">
-        <button type="button" id="by-year" aria-pressed="true">年份與題號</button>
-        <button type="button" id="by-topic" aria-pressed="false">知識點</button>
+      <div class="filter-controls">
+        <div class="mode" role="group" aria-label="篩選模式">
+          <button type="button" id="by-year" aria-pressed="true">年份與題號</button>
+          <button type="button" id="by-topic" aria-pressed="false">知識點</button>
+        </div>
+        <div class="filter-field">
+          <label for="exam">考試類型</label>
+          <select id="exam">
+            <option value="">會考與基測</option>
+            <option value="cap">國中教育會考</option>
+            <option value="bct">國中基本學力測驗</option>
+          </select>
+        </div>
+        <div class="filter-fields" id="year-fields">
+          <div class="filter-field">
+            <label for="paper">年份與場次</label>
+            <select id="paper"></select>
+          </div>
+          <div class="filter-field">
+            <label for="number">題號</label>
+            <select id="number"></select>
+          </div>
+        </div>
+        <div class="filter-fields" id="topic-fields" hidden>
+          <div class="filter-field">
+            <label for="topic">知識點</label>
+            <select id="topic"></select>
+          </div>
+        </div>
+        <button type="button" class="text-button reset" id="reset">重設篩選</button>
       </div>
-      <label for="exam">考試類型</label>
-      <select id="exam">
-        <option value="">會考與基測</option>
-        <option value="cap">國中教育會考</option>
-        <option value="bct">國中基本學力測驗</option>
-      </select>
-      <div id="year-fields">
-        <label for="paper">年份與場次</label>
-        <select id="paper"></select>
-        <label for="number">題號</label>
-        <select id="number"></select>
-      </div>
-      <div id="topic-fields" hidden>
-        <label for="topic">知識點</label>
-        <select id="topic"></select>
-      </div>
-      <button type="button" class="text-button reset" id="reset">重設篩選</button>
     </aside>
     <aside class="panel filters" id="review-filters" aria-label="錯題本篩選" hidden>
       <h2>訂正進度</h2>
-      <div class="mode" role="group" aria-label="訂正狀態">
-        <button type="button" id="review-pending" aria-pressed="true">待重練</button>
-        <button type="button" id="review-corrected" aria-pressed="false">已訂正</button>
+      <div class="filter-controls">
+        <div class="mode" role="group" aria-label="訂正狀態">
+          <button type="button" id="review-pending" aria-pressed="true">待重練</button>
+          <button type="button" id="review-corrected" aria-pressed="false">已訂正</button>
+        </div>
+        <p class="review-note" id="review-storage" role="status">錯題紀錄保存在此瀏覽器。</p>
       </div>
-      <p class="review-note" id="review-storage" role="status">錯題紀錄保存在此瀏覽器。</p>
     </aside>
     <section class="workspace" aria-labelledby="workspace-title">
       <div class="workspace-header">
