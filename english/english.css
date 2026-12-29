@@ -6,18 +6,12 @@
   --line: #e8d6a3;
   --paper: #fff;
   --background: #fff8e3;
-  --header-yellow: #f8d86a;
+  --header-background: #624209;
+  --header-border: #937133;
+  --header-text: #fffaf0;
   --input-border: #ceb77e;
 }
 
-.site-header {
-  background: var(--header-yellow);
-  border-bottom-color: #e1b94a;
-}
-
-.subject-nav { border-bottom-color: #e1b94a; }
-.header-source { color: #533b09; }
-.review-toggle { color: var(--ink); }
 .filters, .question-index { background: #fffdf5; }
 .filters select, .option span, .question-nav button { border-color: var(--input-border); }
 .option input:focus-visible + span, :focus-visible { outline-color: var(--green); }
