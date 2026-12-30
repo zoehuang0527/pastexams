@@ -15,8 +15,16 @@
 | 111 | [年度公告](https://cap.rcpet.edu.tw/exam/111/111exam.html) | [題本 PDF](https://drive.google.com/file/d/1IyJBtIjySeyVAisE1YiCclYsSldQpHBf/view) | [答案 PDF](https://drive.google.com/file/d/1IeMHI4BmTpC_2Oc1lQ1Qj6XWHDf9qwGd/view) | 43 |
 | 110 | [年度公告](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [題本 PDF](https://drive.google.com/file/d/1jeGXKMm5auA68Z7SGzQo-bXq1opG6Knt/view) | [答案 PDF](https://drive.google.com/file/d/1z7jBxC9t24e2Y3WK71XxWe0JOjJRLcNW/view) | 41 |
 | 109 | [年度公告](https://cap.rcpet.edu.tw/exam/109/109exam.html) | [題本 PDF](https://drive.google.com/file/d/14uTgONqVcy8uRMe0rgRWr7CRBvkp5TJ1/view) | [答案 PDF](https://drive.google.com/file/d/1zj_iw_7T3M6BgmGZkFOIIGNghr02dWPk/view) | 41 |
+| 108 | [年度公告](https://cap.rcpet.edu.tw/exam/108/108exam.html) | [題本 PDF](https://drive.google.com/file/d/1z8bQ38BFxWvXiHr_yxD6pv9UXy8sxW6v/view) | [答案 PDF](https://drive.google.com/file/d/1M5ObFB8NhhzocLtxc11O2VREq_h1-YBb/view) | 41 |
+| 107 | [年度公告](https://cap.rcpet.edu.tw/exam/107/107exam.html) | [題本 PDF](https://drive.google.com/file/d/1ToSEBw4hLa4GGonGdUUf70Dibg4juSDw/view) | [答案 PDF](https://drive.google.com/file/d/1XigR8bMEJoG6lwe8yhsbKpHn3MHfUSeY/view) | 41 |
+| 106 | [年度公告](https://cap.rcpet.edu.tw/exam/106/106exam.html) | [題本 PDF](https://drive.google.com/file/d/1hbGHVdkMmiWxIZL1c5OTO9RUUZPgMUjB/view) | [答案 PDF](https://drive.google.com/file/d/1SDrO_xG9MG6Kmcg1H9ibY_NM410de9VF/view) | 41 |
+| 105 | [年度公告](https://cap.rcpet.edu.tw/exam/105/105exam.html) | [題本 PDF](https://drive.google.com/file/d/1obYGSaLt_OTg1wVya-k__JAgZXmuKc7h/view) | [答案 PDF](https://drive.google.com/file/d/15bDpOsfOw4ucIgdCwH5tggq7TVTlbap7/view) | 41 |
+| 104 | [年度公告](https://cap.rcpet.edu.tw/exam/104/104exam.html) | [題本 PDF](https://drive.google.com/file/d/1T-dPLJfJMjQAK0JNu_kZJi5cyGlEqbtf/view) | [答案 PDF](https://drive.google.com/file/d/1hR_wM3y_h8iEs0lkmjoipsO3yqu-xVkh/view) | 40 |
+| 103 | [年度公告](https://cap.rcpet.edu.tw/exam/103/103exam.html) | [題本 PDF](https://drive.google.com/file/d/1gY5GMYkN6BRTlYCObVfbN3HsSJD3ua9h/view) | [答案 PDF](https://drive.google.com/file/d/1hMiCEiapwaiMyU-VmjvCEvejdAZNLF5X/view) | 40 |
 
-選擇題答案使用官方答案表的「英語閱讀」欄。112 年第 1 題的參考答案為 B，依官方公告一律給分。 [112 年會考試題疑義說明](https://cap.rcpet.edu.tw/exam/112/112exam.html)
+103 年英語科的閱讀題號為第 21–60 題，依官方答案一覽表的「英語」欄核對，題面取自同一年度的無浮水印閱讀題本。104 年起依各年度答案表的「英語閱讀」欄核對。 [103 年無浮水印題本 ZIP](https://drive.google.com/file/d/1sSinW36efUxAoEereQFiBfxXaWsT4NFq/view)
+
+112 年第 1 題的參考答案為 B，依官方公告一律給分。 [112 年會考試題疑義說明](https://cap.rcpet.edu.tw/exam/112/112exam.html)
 
 ## 國中教育會考補考
 
