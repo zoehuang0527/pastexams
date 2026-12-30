@@ -4,7 +4,7 @@
 .listening-layout p { line-height: 1.65; }
 #instructions { margin: 6px 0 12px; color: var(--muted); }
 .listening-parts { display: flex; flex-wrap: wrap; gap: 8px; }
-.listening-years { margin-bottom: 14px; }
+.listening-year-note { margin: 6px 0 14px; color: var(--muted); font-size: 14px; }
 .listening-parts a, .retry-link, #quiz-nav a {
   display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
