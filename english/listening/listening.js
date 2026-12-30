@@ -1,10 +1,15 @@
 'use strict'
 
 const papers = window.listeningPapers
-const years = Object.keys(papers).map(Number).sort((a, b) => b - a)
+const paperEntries = Object.entries(papers).sort(([, a], [, b]) =>
+  b.year - a.year || Number(Boolean(a.makeup)) - Number(Boolean(b.makeup)))
 const get = id => document.getElementById(id)
 const params = new URLSearchParams(location.search)
-const { year, parts, questions, assetBase = '' } = papers[Number(params.get('year'))] ?? papers[years[0]]
+const requestedYear = Number(params.get('year'))
+const requestedId = `${requestedYear}${params.get('session') === 'makeup' ? '-makeup' : ''}`
+const paperId = [requestedId, String(requestedYear)].find(id => papers[id]) ?? paperEntries[0][0]
+const paper = papers[paperId]
+const { year, makeup, sourceUrl, parts, questions, assetBase = '' } = paper
 const partNumber = [1, 2, 3].includes(Number(params.get('part'))) ? Number(params.get('part')) : 1
 const part = parts[partNumber - 1]
 const requestedQuestion = Number(params.get('question'))
@@ -16,12 +21,16 @@ const keyPrefix = 'pastexams:english-listening:wrong-answer:v1:cap'
 const unsavedReviews = new Map()
 let storageUnavailable = false
 
-function partUrl(partIndex, questionNumber, paperYear = year) {
-  return `?year=${paperYear}&part=${partIndex}${questionNumber ? `&question=${questionNumber}` : ''}`
+function partUrl(partIndex, questionNumber, entry = paper) {
+  const query = new URLSearchParams({ year: entry.year })
+  if (entry.makeup) query.set('session', 'makeup')
+  query.set('part', partIndex)
+  if (questionNumber) query.set('question', questionNumber)
+  return `?${query}`
 }
 
-function reviewKey(paperYear, number) {
-  return `${keyPrefix}${paperYear}-q${number}`
+function reviewKey(id, number) {
+  return `${keyPrefix}${id}-q${number}`
 }
 
 function readReview(key) {
@@ -43,7 +52,7 @@ function readReview(key) {
 }
 
 async function recordAnswer(question, correct) {
-  const key = reviewKey(year, question.number)
+  const key = reviewKey(paperId, question.number)
   function save() {
     const prior = readReview(key)
     if (correct && (!prior || prior.corrected)) return
@@ -75,14 +84,14 @@ function link(text, href, current = false) {
 }
 
 function renderNotebook() {
-  const recordsByYear = years.map(paperYear => ({
-    paperYear,
-    records: papers[paperYear].questions.flatMap(question => {
-      const record = readReview(reviewKey(paperYear, question.number))
+  const recordsByPaper = paperEntries.map(([id, entry]) => ({
+    entry,
+    records: entry.questions.flatMap(question => {
+      const record = readReview(reviewKey(id, question.number))
       return record ? [{ question, record }] : []
     })
   }))
-  const records = recordsByYear.flatMap(group => group.records)
+  const records = recordsByPaper.flatMap(group => group.records)
   const pending = records.filter(({ record }) => !record.corrected).length
   get('pending-link').textContent = `待重練（${pending}）`
   get('corrected-link').textContent = `已訂正（${records.length - pending}）`
@@ -97,18 +106,18 @@ function renderNotebook() {
   }
 
   target.replaceChildren()
-  for (const { paperYear, records } of recordsByYear) {
+  for (const { entry, records } of recordsByPaper) {
     const rows = records.filter(({ record }) => record.corrected === showCorrected)
     if (!rows.length) continue
     const heading = document.createElement('h3')
-    heading.textContent = `${paperYear} 年會考`
+    heading.textContent = `${entry.year} 年會考${entry.makeup ? '補考' : ''}`
     const list = document.createElement('ul')
     for (const { question, record } of rows) {
-      const index = papers[paperYear].parts.findIndex(group =>
+      const index = entry.parts.findIndex(group =>
         question.number >= group.first && question.number <= group.last)
-      const group = papers[paperYear].parts[index]
-      const href = index === 2 ? partUrl(index + 1, question.number, paperYear)
-        : `${partUrl(index + 1, null, paperYear)}#q${question.number}`
+      const group = entry.parts[index]
+      const href = index === 2 ? partUrl(index + 1, question.number, entry)
+        : `${partUrl(index + 1, null, entry)}#q${question.number}`
       const item = document.createElement('li')
       item.append(link(`第 ${question.number} 題 · ${group.title}`, href),
         `（答錯 ${record.wrongCount} 次）`)
@@ -235,10 +244,12 @@ function renderQuiz() {
 }
 
 const partLabels = ['第一部分', '第二部分', '第三部分']
-get('paper-title').textContent = reviewOpen ? '會考英語聽力' : `${year} 年會考英語聽力`
-document.title = reviewOpen ? '會考英語聽力錯題本' : `${year} 年會考英語聽力`
-get('official-source').href = `https://cap.rcpet.edu.tw/exam/${year}/${year}exam.html`
-get('years').replaceChildren(...years.map(value => link(`${value} 年`, partUrl(1, null, value), !reviewOpen && value === year)))
+const paperTitle = `${year} 年會考英語聽力${makeup ? '（補考）' : ''}`
+get('paper-title').textContent = reviewOpen ? '會考英語聽力' : paperTitle
+document.title = reviewOpen ? '會考英語聽力錯題本' : paperTitle
+get('official-source').href = sourceUrl ?? `https://cap.rcpet.edu.tw/exam/${year}/${year}exam.html`
+get('years').replaceChildren(...paperEntries.map(([id, entry]) =>
+  link(`${entry.year} 年${entry.makeup ? '補考' : ''}`, partUrl(1, null, entry), !reviewOpen && id === paperId)))
 get('parts').replaceChildren(...parts.map((entry, index) => link(
   `${partLabels[index]} · ${entry.title}`, partUrl(index + 1), !reviewOpen && index + 1 === partNumber
 )))

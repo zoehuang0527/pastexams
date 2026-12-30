@@ -24,8 +24,21 @@
 
 103 年英語科試題疑義釋覆均為閱讀題。104 年英語聽力第 19 題維持原公布答案 B，另有一件播音疑義由心測中心通知申請教師向全國試務會反映。 [103 年英語科釋覆 PDF](https://cap.rcpet.edu.tw/exam/103/103reply-e.pdf) · [104 年英語科釋覆 PDF](https://cap.rcpet.edu.tw/exam/104/104reply-e.pdf) · [104 年試題疑義新聞稿](https://cap.rcpet.edu.tw/104doubt.html)
 
-106、108、110、111、115 年的審查公告列明英語聽力無疑義。105 年第 15–18 題、107 年第 13 題，以及 112–114 年受審查的聽力試題，均維持原公布答案。 [105 年英語聽力釋復 PDF](https://cap.rcpet.edu.tw/exam/105/105reply_L.pdf) · [107 年英語聽力釋復 PDF](https://cap.rcpet.edu.tw/exam/107/107%E5%B9%B4%E5%9C%8B%E4%B8%AD%E6%95%99%E8%82%B2%E6%9C%83%E8%80%83%E8%A9%A6%E9%A1%8C%E7%96%91%E7%BE%A9%E8%A1%A8-%E8%8B%B1%E8%AA%9E%E8%81%BD%E5%8A%9B.pdf)
+106、108、110、111、115 年正式會考的審查公告列明英語聽力無疑義。105 年第 15–18 題、107 年第 13 題，以及 112–114 年受審查的聽力試題，均維持原公布答案。 [105 年英語聽力釋復 PDF](https://cap.rcpet.edu.tw/exam/105/105reply_L.pdf) · [107 年英語聽力釋復 PDF](https://cap.rcpet.edu.tw/exam/107/107%E5%B9%B4%E5%9C%8B%E4%B8%AD%E6%95%99%E8%82%B2%E6%9C%83%E8%80%83%E8%A9%A6%E9%A1%8C%E7%96%91%E7%BE%A9%E8%A1%A8-%E8%8B%B1%E8%AA%9E%E8%81%BD%E5%8A%9B.pdf)
 
 第一部分將第 1–3 題音檔合併。103–108 年與 110 年的第二部分合併第 4–10 題，第三部分從第 11 題起逐題播放，103 年至第 20 題，其餘至第 21 題。111–115 年第二部分合併第 4–11 題，第三部分逐題播放第 12–21 題。108 年第 21 題的廣播開場配樂、111 年第 16 題與 113 年第 19 題的開頭旋律，以及 114 年第 19 題的垃圾車配樂已靜音，保留對話或廣播內容及問題。練習頁從各部分的正式題目開始，官方 ZIP 提供完整音軌、開場和示例。
 
 繁體中文詳解依播音內容與作答選項編寫，並參照公開聽寫。 [103 年聽寫](https://loopyai.app/exams/cap-2014-english-listening) · [104 年聽寫](https://loopyai.app/exams/cap-2015-english-listening) · [105 年聽寫](https://loopyai.app/exams/cap-2016-english-listening) · [106 年聽寫](https://loopyai.app/exams/cap-2017-english-listening) · [107 年聽寫](https://loopyai.app/exams/cap-2018-english-listening) · [108 年聽寫](https://loopyai.app/exams/cap-2019-english-listening) · [110 年聽寫](https://loopyai.app/exams/cap-2021-english-listening) · [111 年聽寫](https://loopyai.app/exams/cap-2022-english-listening) · [112 年聽寫](https://loopyai.app/exams/cap-2023-english-listening) · [113 年聽寫](https://loopyai.app/exams/cap-2024-english-listening) · [114 年聽寫](https://loopyai.app/exams/cap-2025-english-listening) · [115 年聽寫](https://loopyai.app/exams/cap-2026-english-listening)
+
+## 110–111 年國中教育會考補考
+
+兩份補考各有 21 題，判分使用補考答案表的「聽力」欄。110 年第二部分為第 4–10 題，第三部分從第 11 題開始。111 年第二部分為第 4–11 題，第三部分從第 12 題開始。繁體中文詳解依補考播音與選項編寫。
+
+| 年度 | 官方索引 | 補考題本、音檔及參考答案 |
+| --- | --- | --- |
+| 110 | [年度索引](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [補考 ZIP](https://drive.google.com/file/d/1TZzVeo3kYQ8Uz7BdH7BXmoytcjcZQim5/view)，內含 `110S_Listening.pdf`、`Listening/` 音檔與 `110S_Answer.pdf` |
+| 111 | [年度索引](https://cap.rcpet.edu.tw/exam/111/111exam.html) | [補考 ZIP](https://cap.rcpet.edu.tw/exam/111/111S.zip)，內含 `111S_Listening.pdf`、`Listening.zip` 音檔與 `111S_Answer.pdf` |
+
+110 年補考第 14 題的四段提示音及 111 年補考第 17 題兩次播音的開頭配樂已靜音，保留口述內容與問題。
+
+兩年度索引所列的試題疑義新聞稿皆在當年補考前發布，補考判分採上表所列答案。 [110 年審查公告](https://cap.rcpet.edu.tw/110doubt.html) · [110 年補考公告](https://www.moe.gov.tw/News_Content.aspx?Create=1&n=9E7AC85F1954DDA8&s=B9F1F79B32F2021B) · [111 年審查公告](https://cap.rcpet.edu.tw/111doubt.html) · [111 年補考公告](https://cpd.moe.gov.tw/articleInfo?id=35624)
