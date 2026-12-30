@@ -18,6 +18,16 @@
 
 選擇題答案使用官方答案表的「英語閱讀」欄。112 年第 1 題的參考答案為 B，依官方公告一律給分。 [112 年會考試題疑義說明](https://cap.rcpet.edu.tw/exam/112/112exam.html)
 
+## 國中教育會考補考
+
+| 年度 | 官方索引 | 補考題本及參考答案 | 壓縮檔內的閱讀題本 | 題數 |
+| --- | --- | --- | --- | ---: |
+| 109 | [年度公告](https://cap.rcpet.edu.tw/exam/109/109exam.html) | [補考 ZIP](https://drive.google.com/file/d/1ckIXKIRBFvhnlCqnWh3vxujnIAVunaI-/view) | `109S_English150DPI.pdf` | 41 |
+| 110 | [年度公告](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [補考 ZIP](https://drive.google.com/file/d/1TZzVeo3kYQ8Uz7BdH7BXmoytcjcZQim5/view) | `110S_English.pdf` | 41 |
+| 111 | [年度公告](https://cap.rcpet.edu.tw/exam/111/111exam.html) | [補考 ZIP](https://cap.rcpet.edu.tw/exam/111/111S.zip) | `111S_English.pdf` | 43 |
+
+補考判分採各場次壓縮檔內的參考答案一覽表，依題號逐一核對「英語閱讀」欄。
+
 ## 國中基本學力測驗
 
 [心測中心基測歷屆試題索引](https://cap.rcpet.edu.tw/BCTESTexam.html)
