@@ -26,6 +26,16 @@
 
 依官方答案表的「自然」欄計分。各年度正式會考的試題疑義審查均維持自然科原公布答案。
 
+## 國中教育會考補考
+
+| 年度 | 官方年度索引 | 補考題本與參考答案 | 壓縮檔內的自然題本 | 題數 |
+| --- | --- | --- | --- | ---: |
+| 109 | [年度公告](https://cap.rcpet.edu.tw/exam/109/109exam.html) | [補考 ZIP](https://drive.google.com/file/d/1ckIXKIRBFvhnlCqnWh3vxujnIAVunaI-/view) | `109S_Nature150DPI.pdf` | 54 |
+| 110 | [年度公告](https://cap.rcpet.edu.tw/exam/110/110exam.html) | [補考 ZIP](https://drive.google.com/file/d/1TZzVeo3kYQ8Uz7BdH7BXmoytcjcZQim5/view) | `110S_Nature.pdf` | 54 |
+| 111 | [年度公告](https://cap.rcpet.edu.tw/exam/111/111exam.html) | [補考 ZIP](https://cap.rcpet.edu.tw/exam/111/111S.zip) | `111S_Nature.pdf` | 50 |
+
+補考依各場次壓縮檔內的參考答案一覽表「自然」欄判分。錯題依年度、場次與原卷題號記錄。
+
 ## 國中基本學力測驗
 
 [心測中心基測歷屆試題索引](https://cap.rcpet.edu.tw/BCTESTexam.html)
