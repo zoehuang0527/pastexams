@@ -486,6 +486,36 @@ function render() {
   if (paper.exam === 'bct' || paper.sourceFormat === 'zip') sourceLink.textContent = '官方題本 ZIP ↗'
   const content = fragment.querySelector('.question-content')
   renderQuestionContent(question, content)
+  const download = fragment.querySelector('.download-question')
+  if (download && mode === 'topic' && !reviewOpen && textbookFilters?.hasUnit() && window.downloadPracticeQuestion) {
+    const status = fragment.querySelector('.download-status')
+    download.hidden = false
+    download.addEventListener('click', async () => {
+      const steps = writtenSolutions[question.id]
+      if (!steps?.length) {
+        status.textContent = '本題解析尚未載入，請重新整理後再下載。'
+        return
+      }
+      download.disabled = true
+      download.textContent = '製作 PDF 中…'
+      status.textContent = ''
+      try {
+        await window.downloadPracticeQuestion({
+          subject: download.dataset.subject,
+          paper: paper.title,
+          label: questionLabel(question),
+          question,
+          steps,
+        })
+      } catch (error) {
+        console.error('Question PDF download failed', error)
+        status.textContent = 'PDF 下載失敗，請再試一次。'
+      } finally {
+        download.disabled = false
+        download.textContent = '下載題目'
+      }
+    })
+  }
   fragment.querySelector('.project').addEventListener('click', () => openProjection(question))
   const jump = fragment.querySelector('.jump')
   jump.hidden = Boolean(reviewSession)

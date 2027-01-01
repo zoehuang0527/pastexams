@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173d61">
   <title>國中會考自然歷屆試題</title>
-  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../styles.css?v=15">
   <link rel="stylesheet" href="science.css?v=2">
   <script src="questions.js?v=3" defer></script>
   <script src="written-solutions.js?v=3" defer></script>
   <script src="curriculum.js?v=1" defer></script>
-  <script src="../textbook-filters.js?v=1" defer></script>
-  <script src="../app.js?v=10" defer></script>
+  <script src="../textbook-filters.js?v=2" defer></script>
+  <script src="../question-download.js?v=1" defer></script>
+  <script src="../app.js?v=11" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -150,9 +151,11 @@
       <div><p class="paper-title"></p><h3 id="active-question-title"></h3></div>
       <div class="question-tools">
         <a class="source-link" target="_blank" rel="noopener">原始題本 ↗</a>
+        <button type="button" class="panel-action download-question" data-subject="自然" hidden>下載題目</button>
         <button class="text-button zoom" type="button" aria-pressed="false">放大題面</button>
         <button class="panel-action project" type="button" aria-haspopup="dialog">投影模式</button>
         <button class="panel-action jump" type="button" aria-haspopup="dialog">跳題</button>
+        <p class="download-status" role="status"></p>
       </div>
     </header>
     <div class="question-content"></div>

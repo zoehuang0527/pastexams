@@ -91,6 +91,7 @@ window.createTextbookFilters = function ({ questions, topics, topicCategories, w
   return {
     filter,
     selectTopic,
+    hasUnit: () => Boolean(selectedUnit()),
     reset() {
       version.value = ''
       for (const control of practiceControls) control.value = ''
