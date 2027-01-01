@@ -1,5 +1,13 @@
 # 國中數學歷屆試題來源
 
+## 教科書版本與單元來源
+
+統一以 108 課綱的 114 學年度章序為基準，參照出版社教材、課程對照與學校課程計畫。單元下的細分知識點依題庫既有標籤及題目詳解編排。同一題可對應多個單元。
+
+- **翰林版**　[數學第1冊｜翰林課本解題影音，現行108課綱](https://mathvideo.hle.com.tw/42/) · [數學第2冊｜翰林課本解題影音，現行108課綱](https://mathvideo.hle.com.tw/1B/) · [數學第3冊第二章章名｜中信國中部114學年度八上課程計畫](https://www.ctbc.ntpc.edu.tw/wp-content/uploads/2025/09/%E7%BF%B0%E6%9E%97%E7%89%88_%E5%85%AB%E5%B9%B4%E7%B4%9A%E6%95%B8%E5%AD%B8.pdf#page=9) · [數學第4冊｜翰林課本解題影音，現行108課綱](https://mathvideo.hle.com.tw/2B/) · [數學第5冊｜翰林課本解題影音，現行108課綱](https://mathvideo.hle.com.tw/62/) · [數學第6冊｜翰林課本解題影音，現行108課綱](https://mathvideo.hle.com.tw/3B/)
+- **康軒版**　[114上康軒課本、習作、備課用書逐檔清單，涵蓋數學及自然第1、3、5冊](https://76.to/DAE/DAE3536.htm) · [114下康軒課本、習作、備課用書逐檔清單，涵蓋數學及自然第2、4、6冊](https://76.to/DAE/DAE4469.htm) · [均一教育平台依康軒教科書章節編排的數學第1、2冊](https://www.junyiacademy.org/topics/k-m7a) · [均一教育平台依康軒113學年度教科書章節編排的數學第3、4冊，與114章名相符](https://www.junyiacademy.org/topics/k-m8a) · [均一教育平台依康軒教科書章節編排的數學第5、6冊](https://www.junyiacademy.org/topics/k-m9a) · [嘉義縣114學年度數學第6冊教學計畫](https://course.cyc.edu.tw/upfile/course114/sub1/15937392862346581.pdf#page=22)
+- **南一版**　[114學年度三貝德版本數學七上對照表，南一數學第一冊](https://www.go100.com.tw/file/108_comparison_table/junior/7-1_comparison_math_114.pdf?v=20250901#page=3) · [114學年度三貝德版本數學七下對照表，南一數學第二冊](https://www.go100.com.tw/file/108_comparison_table/junior/7-2_comparison_math_114.pdf?v=20260224#page=3) · [114學年度三貝德版本數學八上對照表，南一數學第三冊](https://www.go100.com.tw/file/108_comparison_table/junior/8-1_comparison_math_114.pdf?v=20250901#page=3) · [114學年度三貝德版本數學八下對照表，南一數學第四冊](https://www.go100.com.tw/file/108_comparison_table/junior/8-2_comparison_math_114.pdf?v=20260224#page=3) · [國立卓蘭高中附設國中114學年度九年級數學南一版課程計畫，南一數學第五冊（第1頁）與第六冊（第8頁）](https://www.jlsh.mlc.edu.tw/var/file/12/1012/img/281131480.pdf#page=1)
+
 ## 國中教育會考
 
 臺師大心理與教育測驗研究發展中心的歷屆試題按民國年分列。下表是 103–115 年正式會考。各份答案 PDF 合列各科選擇題答案，數學使用「數學科」欄。補考、試辦及參考題本在官方索引各有自己的項目。官方問答說明，自 107 年起公布的題本無浮水印。 [歷屆試題](https://cap.rcpet.edu.tw/examination.html) · [116 年官方問答，第 53 頁](https://cap.rcpet.edu.tw/release_item/116%E5%B9%B4%E5%9C%8B%E4%B8%AD%E6%95%99%E8%82%B2%E6%9C%83%E8%80%83%E5%95%8F%E8%88%87%E7%AD%94.pdf#page=54)

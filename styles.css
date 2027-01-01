@@ -74,6 +74,9 @@ a { color: var(--green); }
 .filter-controls { flex-wrap: wrap; }
 .filter-field { flex: 1 1 145px; min-width: 0; }
 .filter-fields { flex: 2 1 285px; min-width: 0; }
+.textbook-fields { flex-basis: 100%; flex-wrap: wrap; }
+.textbook-fields .textbook-unit-field { flex-grow: 2; }
+.textbook-fields select:disabled { color: var(--muted); background: var(--light-green); }
 .mode { display: grid; grid-template-columns: 1.15fr 1fr; padding: 4px; background: var(--light-green); border-radius: 10px; gap: 3px; }
 .mode button { min-height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--green); padding: 6px 12px; white-space: nowrap; font-size: 13px; font-weight: 700; }
 .mode button[aria-pressed="true"] { background: var(--green); color: white; }

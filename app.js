@@ -6,6 +6,10 @@ const writtenSolutions = window.writtenSolutions ?? {}
 const get = id => document.getElementById(id)
 const controls = Object.fromEntries(['exam', 'paper', 'number', 'topic'].map(id => [id, get(id)]))
 const topicGroup = get('topic-group')
+const textbookFilters = window.textbookCurriculum && window.createTextbookFilters?.({
+  questions, topics, topicCategories, writtenSolutions, setOptions,
+  topic: controls.topic, category: topicGroup, onChange: () => filterQuestions(),
+})
 const attempts = new Map()
 const reviewAttempts = new Map()
 const reviewRecords = new Map()
@@ -141,19 +145,25 @@ function filterQuestions({ keepQuestion = false, selectedTopic = controls.topic.
   const sortedNumbers = [...distinctNumbers].sort(([, a], [, b]) => a.kind.localeCompare(b.kind) || a.number - b.number)
   setOptions(controls.number, '所有題號', sortedNumbers.map(([key, question]) => [key, questionLabel(question)]))
 
-  const category = topicGroup?.value
-  const topicsInCategory = topicIds => topicIds.filter(key => !category || topicCategories[key] === category)
-  const availableTopics = new Set(examQuestions.flatMap(question => topicsInCategory(question.topics)))
-  const topicOptions = Object.entries(topics).filter(([key]) => availableTopics.has(key))
-  setOptions(controls.topic, '所有知識點', topicOptions)
-  if (availableTopics.has(selectedTopic)) controls.topic.value = selectedTopic
-
-  matches = mode === 'year'
-    ? yearQuestions.filter(question => !controls.number.value || `${question.kind}-${question.number}` === controls.number.value)
-    : examQuestions.filter(question => {
+  let topicQuestions
+  if (textbookFilters) {
+    topicQuestions = textbookFilters.filter(examQuestions, selectedTopic)
+  } else {
+    const category = topicGroup?.value
+    const topicsInCategory = topicIds => topicIds.filter(key => !category || topicCategories[key] === category)
+    const availableTopics = new Set(examQuestions.flatMap(question => topicsInCategory(question.topics)))
+    const topicOptions = Object.entries(topics).filter(([key]) => availableTopics.has(key))
+    setOptions(controls.topic, '所有知識點', topicOptions)
+    if (availableTopics.has(selectedTopic)) controls.topic.value = selectedTopic
+    topicQuestions = examQuestions.filter(question => {
       const questionTopics = topicsInCategory(question.topics)
       return controls.topic.value ? questionTopics.includes(controls.topic.value) : !category || questionTopics.length > 0
     })
+  }
+
+  matches = mode === 'year'
+    ? yearQuestions.filter(question => !controls.number.value || `${question.kind}-${question.number}` === controls.number.value)
+    : topicQuestions
 
   if (!keepQuestion || !matches.some(question => question.id === selectedId)) selectedId = matches[0]?.id ?? ''
   render()
@@ -506,9 +516,11 @@ function render() {
       if (reviewOpen) toggleReview()
       selectedId = question.id
       setMode('topic')
-      if (topicGroup) topicGroup.value = topicCategories[key] ?? ''
-      filterQuestions({ keepQuestion: true, selectedTopic: key })
-      controls.topic.focus()
+      if (!textbookFilters && topicGroup) topicGroup.value = topicCategories[key] ?? ''
+      const selectedTopic = textbookFilters ? textbookFilters.selectTopic(question, key) : key
+      filterQuestions({ keepQuestion: true, selectedTopic })
+      const destination = controls.topic.disabled ? get('textbook-version') : controls.topic
+      destination?.focus()
     })
     links.append(chip)
   }
@@ -701,6 +713,7 @@ topicGroup?.addEventListener('change', () => filterQuestions())
 get('reset').addEventListener('click', () => {
   for (const control of Object.values(controls)) control.value = ''
   if (topicGroup) topicGroup.value = ''
+  textbookFilters?.reset()
   filterQuestions()
 })
 get('previous').addEventListener('click', () => {
