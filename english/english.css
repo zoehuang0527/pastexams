@@ -15,6 +15,7 @@
 .filters, .question-index { background: #fffdf5; }
 .filters select, .option span, .question-nav button { border-color: var(--input-border); }
 .option input:focus-visible + span, :focus-visible { outline-color: var(--green); }
+.explanation .option-feedback { margin: 0 0 16px; overflow-wrap: anywhere; }
 
 .english-mode {
   max-width: 1450px; margin: auto; padding: 0 36px 12px;

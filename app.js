@@ -3,6 +3,7 @@
 const { papers, topics, questions, topicCategories = {} } = window.examBank
 const explanationVideos = window.explanationVideos ?? {}
 const writtenSolutions = window.writtenSolutions ?? {}
+const readingOptionFeedback = window.readingOptionFeedback ?? {}
 const get = id => document.getElementById(id)
 const controls = Object.fromEntries(['exam', 'paper', 'number', 'topic'].map(id => [id, get(id)]))
 const topicGroup = get('topic-group')
@@ -189,7 +190,7 @@ function explanationPanel(question, panelId = 'answer-explanation') {
 
   return {
     panel,
-    show(visible) {
+    show(visible, choice = '') {
       if (panel.hidden === !visible) return
       panel.hidden = !visible
       panel.replaceChildren()
@@ -201,9 +202,19 @@ function explanationPanel(question, panelId = 'answer-explanation') {
       panel.setAttribute('aria-labelledby', title.id)
       panel.append(title)
 
+      const reason = readingOptionFeedback[question.id]?.[choice]
+      if (reason) {
+        const selectedTitle = document.createElement('h5')
+        selectedTitle.textContent = `你選了 ${choice}`
+        const selectedReason = document.createElement('p')
+        selectedReason.className = 'option-feedback'
+        selectedReason.textContent = reason
+        panel.append(selectedTitle, selectedReason)
+      }
+
       if (steps) {
         const stepsTitle = document.createElement('h5')
-        stepsTitle.textContent = '解題步驟'
+        stepsTitle.textContent = reason ? `正確答案是 ${question.answer}` : '解題步驟'
         const list = document.createElement('ol')
         list.className = 'solution-steps'
         for (const step of steps) {
@@ -318,12 +329,14 @@ function answerArea(question, target) {
 
   function showFeedback() {
     const incorrect = Boolean(attempt.checked && !isCorrect(attempt.choice))
+    const hasOptionFeedback = incorrect && readingOptionFeedback[question.id]?.[attempt.choice]
     if (!attempt.checked) feedback.textContent = ''
     else if (question.allCredit) feedback.textContent = `本題官方一律給分。參考答案為 ${question.answer}。`
+    else if (hasOptionFeedback) feedback.textContent = '這題答錯了。'
     else if (incorrect) feedback.textContent = `正確答案是 ${question.answer}，下方有本題的解題資源。`
     else feedback.textContent = attempt.corrected ? '答對了！這一題已標記為已訂正。' : '答對了！'
     feedback.classList.toggle('incorrect', incorrect)
-    explanation.show(incorrect || Boolean(attempt.checked && question.allCredit))
+    explanation.show(incorrect || Boolean(attempt.checked && question.allCredit), incorrect ? attempt.choice : '')
   }
 
   for (const letter of 'ABCD') {
