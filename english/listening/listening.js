@@ -9,6 +9,7 @@ const requestedYear = Number(params.get('year'))
 const requestedId = `${requestedYear}${params.get('session') === 'makeup' ? '-makeup' : ''}`
 const paperId = [requestedId, String(requestedYear)].find(id => papers[id]) ?? paperEntries[0][0]
 const paper = papers[paperId]
+const paperFeedback = window.listeningFeedback?.[paperId]
 const { year, makeup, sourceUrl, parts, questions, assetBase = '' } = paper
 const partNumber = [1, 2, 3].includes(Number(params.get('part'))) ? Number(params.get('part')) : 1
 const part = parts[partNumber - 1]
@@ -167,13 +168,44 @@ function showAnswer(question, choice) {
   if (!correct) field.querySelector(`input[value="${choice}"]`).closest('label').dataset.incorrect = ''
   const feedback = document.createElement('div')
   feedback.className = 'listening-answer'
+  const details = paperFeedback?.[question.number]
+  const reason = !correct && details?.wrongChoices[choice]
+  if (reason) {
+    const selected = document.createElement('strong')
+    selected.textContent = `你選了 ${choice}。`
+    const selectedReason = document.createElement('p')
+    selectedReason.className = 'listening-option-feedback'
+    selectedReason.textContent = reason
+    feedback.append(selected, selectedReason)
+  }
+
   const answer = document.createElement('strong')
   answer.textContent = correct
     ? `答對了！正確答案是 ${question.answer}。`
-    : `你選了 ${choice}，正確答案是 ${question.answer}。`
+    : reason ? `正確答案是 ${question.answer}。` : `你選了 ${choice}，正確答案是 ${question.answer}。`
   const explanation = document.createElement('p')
   explanation.textContent = question.explanation
   feedback.append(answer, explanation)
+  if (details) {
+    const clue = document.createElement('p')
+    const clueLabel = document.createElement('strong')
+    clueLabel.textContent = '音檔關鍵線索'
+    const quote = document.createElement('q')
+    quote.lang = 'en'
+    quote.textContent = details.clue
+    clue.append(clueLabel, ' ', quote)
+
+    const transcript = document.createElement('details')
+    transcript.className = 'listening-transcript'
+    transcript.open = true
+    const summary = document.createElement('summary')
+    summary.textContent = '聽力逐字稿'
+    const spoken = document.createElement('p')
+    spoken.lang = 'en'
+    spoken.textContent = details.transcript.replaceAll(' / ', '\n')
+    transcript.append(summary, spoken)
+    feedback.append(clue, transcript)
+  }
   field.append(feedback)
   return correct
 }

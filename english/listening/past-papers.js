@@ -376,7 +376,7 @@ Object.assign(window.listeningPapers, {
       { number: 12, answer: "C", options: ["Taichung.", "Kaohsiung.", "Tainan."], explanation: "女子嫌從高雄開車到臺中太遠。另一個人改提臺南的紙燈籠展，兩人最後同意一起去臺南。" },
       { number: 13, answer: "C", options: ["Which movie to see.", "Which actor is the best.", "Which TV program to watch."], explanation: "媽媽想看訪談節目，爸爸想看電視上的老電影。他們爭執的是要看哪個電視節目。" },
       { number: 14, answer: "A", images: ["男孩戴黑色棒球帽，穿星星上衣和短褲", "男孩戴星星帽，穿圓形圖案上衣和短褲", "男孩戴黑色棒球帽，穿星星上衣和有圖案的長褲"], explanation: "廣播描述安迪戴黑色棒球帽、穿有星星的白色上衣和短褲。三項特徵都要符合。", audioNote: "播音中的廣播提示旋律已靜音，語音與題目照常播放。" },
-      { number: 15, answer: "A", options: ["The woman is excited but the man is not.", "The man is excited but the woman is not.", "Both of them are worried."], explanation: "女子擔心搬家後離朋友太遠而感到孤單。男子則期待新花園、新餐廳和新鄰居，兩人的態度不同。" },
+      { number: 15, answer: "A", options: ["The woman is excited but the man is not.", "The man is excited but the woman is not.", "Both of them are worried."], explanation: "男子擔心搬家後離朋友太遠而感到孤單。女子則期待新花園、新餐廳和新鄰居，所以選 A。" },
       { number: 16, answer: "B", options: ["A fisherman.", "A shop clerk.", "An art teacher."], explanation: "男子能指路讓顧客找到畫筆與膠水，也知道哪些筆記本有貨，還推薦了替代款式。這些線索指出他是店員。" },
       { number: 17, answer: "A", options: ["Make breakfast.", "Call the teacher.", "Take his daughter to the doctor."], explanation: "爸爸說現在先做早餐，之後再帶女兒去看醫生，也打算致電老師。題目問的是第一個動作。" },
       { number: 18, answer: "B", options: ["The woman isn’t his friend.", "The woman wasn’t listening to him.", "The woman couldn’t help him with the letter."], explanation: "男子說的是班恩讀了麥克寫給崔西的信，女子卻說成班恩寫信給崔西。她答錯內容，顯示剛才沒有專心聽。" },

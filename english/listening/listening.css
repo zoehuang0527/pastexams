@@ -38,6 +38,10 @@
 .listening-choice img { display: block; width: 100%; height: auto; }
 .listening-answer { margin: 12px 0 0; padding: 10px 12px; background: var(--background); border-radius: 8px; }
 .listening-answer p { margin: 4px 0 0; }
+.listening-answer .listening-option-feedback { margin-bottom: 10px; }
+.listening-transcript { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.listening-transcript summary { cursor: pointer; font-weight: 700; }
+.listening-transcript p { white-space: pre-line; overflow-wrap: anywhere; }
 #quiz-result:empty { display: none; }
 #quiz-result { padding: 12px; background: var(--light-green); border-radius: 8px; font-weight: 700; }
 #quiz-nav { justify-content: space-between; flex-wrap: wrap; }
