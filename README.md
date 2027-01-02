@@ -43,7 +43,7 @@
 
 - 按考試類型、年份、場次與原卷題號篩選。
 - 在「知識點」選翰林、康軒或南一版，再依冊別、單元和細分知識點跨年度找題。同一道題可出現在多個單元，並共用錯題紀錄。 數學與自然科選好版本、冊別和單元後，可將目前這一題下載為 A4 PDF。題目與答案解析分頁，題組資料隨題附上。
-- 545 道選擇題可在頁面核對答案，答錯時會展開依官方試題與答案編寫的文字解題步驟。有影片的題目也會顯示影片。
+- 545 道選擇題可在頁面核對答案，答錯時會先說明所選選項不符合的觀念、計算步驟或題意，再顯示正確答案和依官方試題與答案編寫的文字解題步驟。有影片的題目也會顯示影片。
 - 32 道非選擇題可記下解題過程，再展開文字解法。頁面也有官方題本和答案連結。
 - 選擇題答錯會自動加入錯題本，同一題只留一筆並累計答錯次數。重練答對後會移到「已訂正」，再次答錯就回到「待重練」。
 - 錯題本保存在此網站的瀏覽器資料中。使用同一個瀏覽器設定檔開新分頁或重開網站即可繼續練習，其他裝置的紀錄各自獨立。當前作答內容會在重新整理後清除。
@@ -52,7 +52,7 @@
 
 在此目錄執行 `python3 -m http.server 8000` 後開啟 [本機網站](http://localhost:8000)，可完整測試錯題本的跨分頁保存。
 
-網站使用靜態檔案，部署時一併提供 `index.html`、`styles.css`、`math.css`、`app.js`、`textbook-filters.js`、`question-download.js`、`vendor/`、`curriculum.js`、`questions.js`、`solutions.js`、`written-solutions.js` 和 `question-images/`。如要將網站公開給兒童使用，請依 [YouTube 嵌入影片說明](https://support.google.com/youtube/answer/171780) 設定網站。
+網站使用靜態檔案，部署時一併提供 `index.html`、`styles.css`、`math.css`、`app.js`、`textbook-filters.js`、`question-download.js`、`vendor/`、`curriculum.js`、`questions.js`、`solutions.js`、`written-solutions.js`、`option-feedback.js` 和 `question-images/`。如要將網站公開給兒童使用，請依 [YouTube 嵌入影片說明](https://support.google.com/youtube/answer/171780) 設定網站。
 
 詳見 [官方試題來源](sources.md)。題面保留官方題本的公式、圖表及選項。知識點為本網站依各題內容整理。
 

@@ -15,3 +15,4 @@
 .filters, .question-index { background: #fafffc; }
 .filters select, .option span, .question-nav button { border-color: var(--input-border); }
 .option input:focus-visible + span, :focus-visible { outline-color: var(--green); }
+.explanation .option-feedback { margin: 0 0 16px; overflow-wrap: anywhere; }

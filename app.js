@@ -3,7 +3,7 @@
 const { papers, topics, questions, topicCategories = {} } = window.examBank
 const explanationVideos = window.explanationVideos ?? {}
 const writtenSolutions = window.writtenSolutions ?? {}
-const readingOptionFeedback = window.readingOptionFeedback ?? {}
+const optionFeedback = window.mathOptionFeedback ?? window.readingOptionFeedback ?? {}
 const get = id => document.getElementById(id)
 const controls = Object.fromEntries(['exam', 'paper', 'number', 'topic'].map(id => [id, get(id)]))
 const topicGroup = get('topic-group')
@@ -202,7 +202,7 @@ function explanationPanel(question, panelId = 'answer-explanation') {
       panel.setAttribute('aria-labelledby', title.id)
       panel.append(title)
 
-      const reason = readingOptionFeedback[question.id]?.[choice]
+      const reason = optionFeedback[question.id]?.[choice]
       if (reason) {
         const selectedTitle = document.createElement('h5')
         selectedTitle.textContent = `你選了 ${choice}`
@@ -329,7 +329,7 @@ function answerArea(question, target) {
 
   function showFeedback() {
     const incorrect = Boolean(attempt.checked && !isCorrect(attempt.choice))
-    const hasOptionFeedback = incorrect && readingOptionFeedback[question.id]?.[attempt.choice]
+    const hasOptionFeedback = incorrect && optionFeedback[question.id]?.[attempt.choice]
     if (!attempt.checked) feedback.textContent = ''
     else if (question.allCredit) feedback.textContent = `本題官方一律給分。參考答案為 ${question.answer}。`
     else if (hasOptionFeedback) feedback.textContent = '這題答錯了。'
